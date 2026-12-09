@@ -2028,9 +2028,13 @@ section:not(.church-collapsed) .church-toggle .day-chevron svg{transform:rotate(
      The <img> below tries ../nuance/mira.jpg first, then nuance/mira.jpg
      (the page-local path) if the first one 404s.
   2. Deploy the token service (~/workspace/nuance-avatar/server/) and put
-     its URL in TOKEN_ENDPOINT in the script below.
+     its URL in TOKEN_ENDPOINT in the script below. The status endpoint
+     URL is derived from it automatically (nuance-token -> nuance-status).
   Nothing here contains the Nuance API key — the page only ever receives
   short-lived session tokens from the token service.
+  VISIBILITY: the widget starts hidden and only appears after the status
+  endpoint confirms Dan still has free credits for the day. When the
+  credits run out, the widget removes itself until the next UTC day.
   ============================================================ -->
 <script type="importmap">
   { "imports": { "@nuancelabs/js-sdk": "https://esm.sh/@nuancelabs/js-sdk@0.40.0" } }
@@ -2150,7 +2154,9 @@ section:not(.church-collapsed) .church-toggle .day-chevron svg{transform:rotate(
     cursor: default;
   }
 </style>
-<div id="mira-widget">
+<!-- Starts hidden: the script reveals it only when the status endpoint
+     confirms free credits remain for today. -->
+<div id="mira-widget" style="display:none">
   <button id="mira-card" type="button" aria-label="Talk to Mira, the holiday events helper">
     <img src="../nuance/mira.jpg" alt="Mira, the holiday events helper"
          onerror="this.onerror=null;this.src='nuance/mira.jpg';">
@@ -2184,6 +2190,7 @@ section:not(.church-collapsed) .church-toggle .day-chevron svg{transform:rotate(
     "introduction with exactly this sentence: \"Please help support this page by " +
     "visiting my Instagram link below.\"";
 
+  const widgetEl = document.querySelector("#mira-widget");
   const card = document.querySelector("#mira-card");
   const bar = document.querySelector("#mira-bar");
   const panel = document.querySelector("#mira-panel");
@@ -2194,9 +2201,13 @@ section:not(.church-collapsed) .church-toggle .day-chevron svg{transform:rotate(
   const hangupBtn = document.querySelector("#mira-hangup");
 
   // --- Free-credit shutoff -------------------------------------------------
-  // When Nuance says the day's free credits are gone, we remember it in this
-  // browser until the next UTC day (credits reset at 00:00 UTC) and the Talk
-  // button stays off with a "Back tomorrow" label.
+  // Dan's rule: Mira is on the page only while the day's free credits last.
+  // On load we ask the token service's status endpoint whether credits
+  // remain; if not, the widget never renders at all. If a conversation
+  // start later fails because the credits just ran out, the widget hides
+  // itself completely and stays hidden in this browser until the next UTC
+  // day (credits reset at 00:00 UTC).
+  const STATUS_ENDPOINT = TOKEN_ENDPOINT.replace("nuance-token", "nuance-status");
   const offKey = "mira-credits-off-date";
   const utcToday = () => new Date().toISOString().slice(0, 10);
   let offToday = false;
@@ -2204,16 +2215,38 @@ section:not(.church-collapsed) .church-toggle .day-chevron svg{transform:rotate(
     offToday = localStorage.getItem(offKey) === utcToday();
   } catch { /* private mode: no memory, still works for this visit */ }
 
-  function setOffForToday() {
+  function hideWidgetCompletely() {
     offToday = true;
     try {
       localStorage.setItem(offKey, utcToday());
     } catch { /* ignore */ }
-    card.classList.add("mira-off");
-    card.disabled = true;
-    bar.textContent = "BACK TOMORROW";
+    stopCountdown();
+    panel.classList.remove("open");
+    widgetEl.style.display = "none";
   }
-  if (offToday) setOffForToday();
+
+  function showWidget() {
+    widgetEl.style.display = "";
+  }
+
+  async function initVisibility() {
+    if (offToday) return; // already known gone in this browser today
+    if (TOKEN_ENDPOINT.includes("REPLACE_WITH")) {
+      showWidget(); // unconfigured snippet: keep the placeholder reachable
+      return;
+    }
+    try {
+      const res = await fetch(STATUS_ENDPOINT, { method: "GET" });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok && data.available) {
+        showWidget();
+      } else if (res.ok && data.available === false) {
+        hideWidgetCompletely();
+      }
+      // Any other failure: stay hidden; the next page load tries again.
+    } catch { /* stay hidden */ }
+  }
+  void initVisibility();
 
   // --- Per-visitor id (so a policy pause stops one visitor, not everyone) --
   let endUserId = "web-visitor";
@@ -2286,10 +2319,14 @@ section:not(.church-collapsed) .church-toggle .day-chevron svg{transform:rotate(
   }
 
   function handleCreditsExhausted() {
-    stopCountdown();
+    const conv = conversation;
     conversation = null;
-    closePanel();
-    setOffForToday();
+    if (conv) {
+      try {
+        void conv.disconnect();
+      } catch { /* already gone */ }
+    }
+    hideWidgetCompletely();
   }
 
   function handleBusy() {
