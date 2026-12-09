@@ -331,7 +331,7 @@ section:not(.church-collapsed) .church-toggle .day-chevron svg{transform:rotate(
       <span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-4.5 7-11a7 7 0 1 0-14 0c0 6.5 7 11 7 11Z"/><circle cx="12" cy="10" r="2"/></svg>Within ~50 miles of Franklin, TN</span>
       <span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="1"/><path d="M7 3v4M17 3v4M3 10h18"/></svg>165 events + 30 church events</span>
     </div>
-    <p class="last-updated">Last updated: Wednesday, December 9, 2026 · 8:46 AM CT</p>
+    <p class="last-updated">Last updated: Wednesday, December 9, 2026 · 9:09 AM CT</p>
       <p class="submit-note" id="submitNote" role="button" tabindex="0">Know of a holiday event we missed? <strong>Tap here</strong> — or use the chat bubble in the bottom-right corner — and send us the details. We'll add it after a quick check.</p>
   </div>
 </header>
@@ -2019,5 +2019,432 @@ section:not(.church-collapsed) .church-toggle .day-chevron svg{transform:rotate(
   }catch(e){}
 })();
 </script>
+<!-- ============================================================
+  MIRA — talkable avatar widget for the Middle Tennessee Holiday Events page.
+  Paste this whole block into holiday-events/index.html just before </body>.
+
+  BEFORE THIS GOES LIVE (see ~/workspace/nuance-avatar/README.md):
+  1. Copy mira.jpg to holiday-events/nuance/mira.jpg in the repo.
+     The <img> below tries ../nuance/mira.jpg first, then nuance/mira.jpg
+     (the page-local path) if the first one 404s.
+  2. Deploy the token service (~/workspace/nuance-avatar/server/) and put
+     its URL in TOKEN_ENDPOINT in the script below. The status endpoint
+     URL is derived from it automatically (nuance-token -> nuance-status).
+  Nothing here contains the Nuance API key — the page only ever receives
+  short-lived session tokens from the token service.
+  VISIBILITY: the widget starts hidden and only appears after the status
+  endpoint confirms Dan still has free credits for the day. When the
+  credits run out, the widget removes itself until the next UTC day.
+  ============================================================ -->
+<script type="importmap">
+  { "imports": { "@nuancelabs/js-sdk": "https://esm.sh/@nuancelabs/js-sdk@0.40.0" } }
+</script>
+<style>
+  #mira-widget {
+    position: fixed;
+    top: 12px;
+    right: 12px;
+    z-index: 9999;
+    font-family: inherit;
+    -webkit-tap-highlight-color: transparent;
+  }
+  #mira-card {
+    display: block;
+    width: 92px;
+    padding: 0;
+    border: none;
+    border-radius: 14px;
+    overflow: hidden;
+    background: #2b2b2b;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+    cursor: pointer;
+    position: relative;
+  }
+  #mira-card img {
+    display: block;
+    width: 92px;
+    height: 118px;
+    object-fit: cover;
+    object-position: center top;
+  }
+  #mira-card .mira-bar {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: var(--berry, #9e1b32);
+    color: #fff;
+    font-weight: 800;
+    font-size: 17px;
+    letter-spacing: 2px;
+    text-align: center;
+    padding: 5px 2px 6px;
+  }
+  #mira-card.mira-off {
+    cursor: default;
+    filter: grayscale(35%);
+  }
+  #mira-card.mira-off .mira-bar {
+    font-size: 10.5px;
+    letter-spacing: 0.4px;
+    padding: 6px 2px 7px;
+  }
+  #mira-panel {
+    display: none;
+    width: 300px;
+    max-width: calc(100vw - 24px);
+    background: #1d1d1f;
+    color: #f5f5f4;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 10px 34px rgba(0, 0, 0, 0.45);
+  }
+  #mira-panel.open {
+    display: block;
+  }
+  #mira-panel .mira-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 9px 12px;
+    background: var(--berry, #9e1b32);
+    color: #fff;
+  }
+  #mira-panel .mira-name {
+    font-weight: 700;
+    font-size: 14px;
+  }
+  #mira-panel .mira-timer {
+    font-variant-numeric: tabular-nums;
+    font-size: 13px;
+    font-weight: 700;
+    background: rgba(0, 0, 0, 0.25);
+    border-radius: 999px;
+    padding: 2px 9px;
+  }
+  #mira-video {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 4.6;
+    object-fit: cover;
+    background: #111;
+  }
+  #mira-status {
+    min-height: 20px;
+    padding: 9px 12px 2px;
+    font-size: 13.5px;
+    line-height: 1.35;
+    color: #e7e5e4;
+  }
+  #mira-hangup {
+    display: block;
+    width: calc(100% - 24px);
+    margin: 9px 12px 12px;
+    padding: 10px;
+    border: none;
+    border-radius: 10px;
+    background: var(--berry, #9e1b32);
+    color: #fff;
+    font-weight: 700;
+    font-size: 15px;
+    cursor: pointer;
+  }
+  #mira-hangup:disabled {
+    opacity: 0.55;
+    cursor: default;
+  }
+</style>
+<!-- Starts hidden: the script reveals it only when the status endpoint
+     confirms free credits remain for today. -->
+<div id="mira-widget" style="display:none">
+  <button id="mira-card" type="button" aria-label="Talk to Mira, the holiday events helper">
+    <img src="../nuance/mira.jpg" alt="Mira, the holiday events helper"
+         onerror="this.onerror=null;this.src='nuance/mira.jpg';">
+    <span class="mira-bar" id="mira-bar">TALK</span>
+  </button>
+  <div id="mira-panel" role="dialog" aria-label="Talking with Mira">
+    <div class="mira-head">
+      <span class="mira-name">Mira · Holiday Events helper</span>
+      <span class="mira-timer" id="mira-timer">2:00</span>
+    </div>
+    <video id="mira-video" autoplay playsinline></video>
+    <audio id="mira-audio" autoplay></audio>
+    <div id="mira-status">Tap TALK and I'll help you find an event.</div>
+    <button id="mira-hangup" type="button">Hang up</button>
+  </div>
+</div>
+<script type="module">
+  // ==========================================================
+  // SET THIS before publishing: the deployed token service URL
+  // (the Vercel function from ~/workspace/nuance-avatar/server/).
+  const TOKEN_ENDPOINT = "https://nuance-token.vercel.app/api/nuance-token";
+  // ==========================================================
+
+  import { createNuanceConversation } from "@nuancelabs/js-sdk";
+
+  const MAX_SECONDS = 120; // Dan's rule: two minutes max per visitor.
+  const INTRO_INSTRUCTIONS =
+    "Introduce yourself quickly, in at most two short sentences: say you're Mira, " +
+    "the holiday events helper for this page, and ask what they're looking for — " +
+    "something today, this weekend, or a particular town. Then end your " +
+    "introduction with exactly this sentence: \"Please help support this page by " +
+    "visiting my Instagram link below.\"";
+
+  const widgetEl = document.querySelector("#mira-widget");
+  const card = document.querySelector("#mira-card");
+  const bar = document.querySelector("#mira-bar");
+  const panel = document.querySelector("#mira-panel");
+  const video = document.querySelector("#mira-video");
+  const audio = document.querySelector("#mira-audio");
+  const statusEl = document.querySelector("#mira-status");
+  const timerEl = document.querySelector("#mira-timer");
+  const hangupBtn = document.querySelector("#mira-hangup");
+
+  // --- Free-credit shutoff -------------------------------------------------
+  // Dan's rule: Mira is on the page only while the day's free credits last.
+  // On load we ask the token service's status endpoint whether credits
+  // remain; if not, the widget never renders at all. If a conversation
+  // start later fails because the credits just ran out, the widget hides
+  // itself completely and stays hidden in this browser until the next UTC
+  // day (credits reset at 00:00 UTC).
+  const STATUS_ENDPOINT = TOKEN_ENDPOINT.replace("nuance-token", "nuance-status");
+  const offKey = "mira-credits-off-date";
+  const utcToday = () => new Date().toISOString().slice(0, 10);
+  let offToday = false;
+  try {
+    offToday = localStorage.getItem(offKey) === utcToday();
+  } catch { /* private mode: no memory, still works for this visit */ }
+
+  function hideWidgetCompletely() {
+    offToday = true;
+    try {
+      localStorage.setItem(offKey, utcToday());
+    } catch { /* ignore */ }
+    stopCountdown();
+    panel.classList.remove("open");
+    widgetEl.style.display = "none";
+  }
+
+  function showWidget() {
+    widgetEl.style.display = "";
+  }
+
+  async function initVisibility() {
+    if (offToday) return; // already known gone in this browser today
+    if (TOKEN_ENDPOINT.includes("REPLACE_WITH")) {
+      showWidget(); // unconfigured snippet: keep the placeholder reachable
+      return;
+    }
+    try {
+      const res = await fetch(STATUS_ENDPOINT, { method: "GET" });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok && data.available) {
+        showWidget();
+      } else if (res.ok && data.available === false) {
+        hideWidgetCompletely();
+      }
+      // Any other failure: stay hidden; the next page load tries again.
+    } catch { /* stay hidden */ }
+  }
+  void initVisibility();
+
+  // --- Per-visitor id (so a policy pause stops one visitor, not everyone) --
+  let endUserId = "web-visitor";
+  try {
+    endUserId = localStorage.getItem("mira-uid") || "";
+    if (!endUserId) {
+      endUserId =
+        "web-" + Math.random().toString(36).slice(2) + Date.now().toString(36);
+      localStorage.setItem("mira-uid", endUserId);
+    }
+  } catch { /* ignore */ }
+
+  // --- Conversation state --------------------------------------------------
+  let conversation = null;
+  let countdown = null;
+  let secondsLeft = MAX_SECONDS;
+  let introSent = false;
+  let busyUntil = 0;
+
+  function setStatus(text) {
+    statusEl.textContent = text;
+  }
+
+  function showTimer() {
+    const m = Math.floor(secondsLeft / 60);
+    const s = String(secondsLeft % 60).padStart(2, "0");
+    timerEl.textContent = `${m}:${s}`;
+  }
+
+  function stopCountdown() {
+    if (countdown) clearInterval(countdown);
+    countdown = null;
+  }
+
+  function startCountdown() {
+    stopCountdown();
+    secondsLeft = MAX_SECONDS;
+    showTimer();
+    countdown = setInterval(() => {
+      secondsLeft -= 1;
+      showTimer();
+      if (secondsLeft <= 0) {
+        endConversation("That's our two minutes — thanks for stopping by!");
+      }
+    }, 1000);
+  }
+
+  function openPanel() {
+    card.style.display = "none";
+    panel.classList.add("open");
+  }
+
+  function closePanel() {
+    panel.classList.remove("open");
+    card.style.display = "";
+  }
+
+  async function endConversation(message) {
+    stopCountdown();
+    const conv = conversation;
+    conversation = null;
+    if (conv) {
+      try {
+        await conv.disconnect();
+      } catch { /* already gone */ }
+    }
+    if (message) setStatus(message);
+    closePanel();
+    hangupBtn.disabled = false;
+  }
+
+  function handleCreditsExhausted() {
+    const conv = conversation;
+    conversation = null;
+    if (conv) {
+      try {
+        void conv.disconnect();
+      } catch { /* already gone */ }
+    }
+    hideWidgetCompletely();
+  }
+
+  function handleBusy() {
+    stopCountdown();
+    conversation = null;
+    busyUntil = Date.now() + 60000;
+    setStatus("Mira's busy — try again in a bit.");
+    hangupBtn.disabled = true;
+    setTimeout(() => {
+      closePanel();
+      hangupBtn.disabled = false;
+      setStatus("Tap TALK and I'll help you find an event.");
+    }, 4000);
+  }
+
+  function isCreditError(err) {
+    const text = `${err?.name || ""} ${err?.message || ""} ${err?.code || ""}`;
+    return /credit|quota|insufficient|payment|402/i.test(text);
+  }
+
+  function isBusyError(err) {
+    const text = `${err?.name || ""} ${err?.message || ""} ${err?.code || ""}`;
+    return /concurren|busy|capacity|409|429/i.test(text);
+  }
+
+  async function fetchToken() {
+    const res = await fetch(TOKEN_ENDPOINT, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ end_user_id: endUserId }),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || !data.token) {
+      const err = new Error(data.error || `token request failed (${res.status})`);
+      err.code = data.error || "";
+      throw err;
+    }
+    return data.token;
+  }
+
+  async function startConversation() {
+    if (offToday) return;
+    if (Date.now() < busyUntil) {
+      openPanel();
+      setStatus("Mira's busy — try again in a bit.");
+      return;
+    }
+    if (TOKEN_ENDPOINT.includes("REPLACE_WITH")) {
+      openPanel();
+      setStatus("Mira isn't switched on yet — check back soon.");
+      return;
+    }
+
+    openPanel();
+    hangupBtn.disabled = false;
+    setStatus("Connecting you to Mira…");
+    secondsLeft = MAX_SECONDS;
+    showTimer();
+    introSent = false;
+
+    try {
+      conversation = createNuanceConversation({
+        token: fetchToken,
+        // Visitors talk with their mic only — camera stays off.
+        mediaDevices: { cameraEnabled: false },
+        maxSessionSeconds: MAX_SECONDS,
+      });
+
+      conversation.onChange((event) => {
+        if (event.type === "tracks-changed") {
+          conversation?.avatar.videoTrack?.attach(video);
+          conversation?.avatar.audioTrack?.attach(audio);
+        }
+        if (event.type === "state-changed") {
+          if (conversation?.state === "queued") {
+            setStatus("Mira's busy — holding your place…");
+          } else if (conversation?.state === "connected") {
+            setStatus("You're talking with Mira. Say hello!");
+          }
+        }
+        if (event.type === "avatar-presented" && !introSent) {
+          introSent = true;
+          setStatus("You're talking with Mira. Say hello!");
+          startCountdown();
+          void conversation?.sendInterfaceEvent({
+            type: "response.create",
+            response: { instructions: INTRO_INSTRUCTIONS },
+          });
+        }
+        if (event.type === "session-ended") {
+          stopCountdown();
+          conversation = null;
+          closePanel();
+        }
+      });
+
+      await conversation.connect();
+    } catch (err) {
+      conversation = null;
+      if (err?.code === "credits_exhausted" || isCreditError(err)) {
+        handleCreditsExhausted();
+      } else if (err?.code === "busy" || isBusyError(err)) {
+        handleBusy();
+      } else {
+        setStatus("Couldn't connect just now — please try again in a bit.");
+        setTimeout(closePanel, 3500);
+      }
+    }
+  }
+
+  card.addEventListener("click", () => {
+    if (offToday) return;
+    void startConversation();
+  });
+  hangupBtn.addEventListener("click", () => {
+    void endConversation();
+  });
+</script>
+
 </body>
 </html>
