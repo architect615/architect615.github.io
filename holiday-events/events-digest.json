@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-09T22:00:28+00:00",
+ "generated_at": "2026-12-10T14:47:45+00:00",
  "events": [
   {
    "title": "A Country Christmas + ICE! “Home Alone”",
@@ -111,7 +111,7 @@
    "start": "2026-11-20",
    "end": "2027-01-01",
    "location": "Williamson County Ag Expo Park · 4215 Long Ln · Franklin, TN",
-   "details": "Franklin's own 1.5-mile drive-thru with 200+ displays synced to holiday music on your radio. Walkin' Wednesdays (Dec 9 & 16) let you stroll the route 5–6:30pm. Benefits FrankTown Open Hearts youth programs."
+   "details": "Franklin's own 1.5-mile drive-thru with 200+ displays synced to holiday music on your radio. Walkin' Wednesdays (Dec 16) let you stroll the route 5–6:30pm. Benefits FrankTown Open Hearts youth programs."
   },
   {
    "title": "Holiday LIGHTS at Cheekwood",
@@ -287,7 +287,7 @@
    "start": "2026-12-02T15:00",
    "end": "2026-12-02T18:00",
    "location": "Magli Green Park · 191 Front St · Franklin, TN",
-   "details": "A holiday pop-up edition of the Westhaven Farmers Market — fresh winter produce, homemade foods and handmade goods for holiday meals. Two dates: Wed Dec 9 and Tue Dec 15."
+   "details": "A holiday pop-up edition of the Westhaven Farmers Market — fresh winter produce, homemade foods and handmade goods for holiday meals. Tue Dec 15."
   },
   {
    "title": "NashVillage Holiday Market",
@@ -434,68 +434,12 @@
    "details": "Little Big Town brings its Christmas show to the Mother Church for three nights of harmonies and holiday favorites."
   },
   {
-   "title": "Christmas with RaeLynn",
-   "date_text": "Dec 9",
-   "start": "2026-12-09",
-   "end": "2026-12-10",
-   "location": "Chief's on Broadway · 200 Broadway · Nashville, TN",
-   "details": "Christmas with RaeLynn at Chief's on Broadway."
-  },
-  {
    "title": "Flashlight Candy Cane Hunt",
    "date_text": "Dec 9 – Dec 11",
    "start": "2026-12-09",
    "end": "2026-12-12",
    "location": "The Park at Harlinsdale Farm · Franklin, TN",
    "details": "Kids ages 2–12 decorate a treat bag and hunt candy canes by flashlight at the Harlinsdale barn, with hot chocolate and cookies after. Bring your own flashlight."
-  },
-  {
-   "title": "Pentatonix: Christmas In the City Tour",
-   "date_text": "Wed, Dec 9",
-   "start": "2026-12-09",
-   "end": "2026-12-10",
-   "location": "Bridgestone Arena · 501 Broadway · Nashville, TN",
-   "details": "Pentatonix's Christmas In the City Tour stops at Bridgestone Arena."
-  },
-  {
-   "title": "LinkedIn Music City Christmas Party",
-   "date_text": "Dec 9 · 5:00 PM",
-   "start": "2026-12-09T17:00",
-   "end": "2026-12-09T19:00",
-   "location": "Operation Stand Down Tennessee · 1125 12th Ave S · Nashville, TN",
-   "details": "A holiday networking party with the LinkedIn Music City community, hosted with Operation Stand Down Tennessee. Catch up with familiar faces, meet someone new, and bring a new, unwrapped toy for a child ages 0–12 to support the Armed Servic…"
-  },
-  {
-   "title": "Naughty or Nice Neighbor — Santa & Grinch Photos",
-   "date_text": "Dec 9 · 5:00 PM",
-   "start": "2026-12-09T17:00",
-   "end": "2026-12-09T19:00",
-   "location": "361 W Main St · Hendersonville, TN",
-   "details": "A State Farm neighborhood Christmas stop in Hendersonville: free photo sessions with Santa or the Grinch, kids’ crafts, and hot chocolate."
-  },
-  {
-   "title": "Santa At The Bakery!",
-   "date_text": "Dec 9 · 5:00 PM",
-   "start": "2026-12-09T17:00",
-   "end": "2026-12-09T19:00",
-   "location": "103 East College St · Dickson, TN",
-   "details": "Santa stops by the bakery on East College St in Dickson for photos. The listing gives a 5 PM start with no end time listed — check the event page for updates."
-  },
-  {
-   "title": "Chanukah Festival in Brentwood",
-   "date_text": "Dec 9 · 6:00 PM",
-   "start": "2026-12-09T18:00:00",
-   "end": "2026-12-09T19:30:00",
-   "location": "John P. Holt Brentwood Library · 8109 Concord Rd · Brentwood, TN",
-   "details": "Chabad of Williamson County brings the celebration to the John P. Holt Brentwood Library — a giant menorah lighting, crafts, latkes, donuts, and dreidels. RSVP in advance."
-  },
-  {
-   "title": "Franklin Menorah Lighting",
-   "date_text": "Dec 9 · 6:30 PM",
-   "start": "2026-12-09T18:30:00",
-   "end": "2026-12-09T20:00:00",
-   "location": "Franklin, TN — location provided on RSVP",
-   "details": "The Jewish Federation of Greater Nashville hosts a Chanukah candle lighting in Franklin with Mayor Ken Moore and local clergy — music and a sweet treat. RSVP is required; the location is shared with registered guests."
   },
   {
    "title": "It's a Wonderful Life (1946)",
