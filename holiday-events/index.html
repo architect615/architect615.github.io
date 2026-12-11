@@ -331,7 +331,7 @@ section:not(.church-collapsed) .church-toggle .day-chevron svg{transform:rotate(
       <span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-4.5 7-11a7 7 0 1 0-14 0c0 6.5 7 11 7 11Z"/><circle cx="12" cy="10" r="2"/></svg>Within ~50 miles of Franklin, TN</span>
       <span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="1"/><path d="M7 3v4M17 3v4M3 10h18"/></svg>160 events + 30 church events</span>
     </div>
-    <p class="last-updated">Last updated: Thursday, December 10, 2026 · 8:03 PM CT</p>
+    <p class="last-updated">Last updated: Thursday, December 10, 2026 · 10:08 PM CT</p>
       <p class="submit-note" id="submitNote" role="button" tabindex="0">Know of a holiday event we missed? <strong>Tap here</strong> — or use the chat bubble in the bottom-right corner — and send us the details. We'll add it after a quick check.</p>
   </div>
 </header>
@@ -2015,6 +2015,9 @@ section:not(.church-collapsed) .church-toggle .day-chevron svg{transform:rotate(
   VISIBILITY: the widget starts hidden and only appears after the status
   endpoint confirms Dan still has free credits for the day. When the
   credits run out, the widget removes itself until the next UTC day.
+  The SPONSOR STRIP under the widget is the one exception: it is always
+  visible, credits or not — it just tucks away while the talk panel is
+  open. Edit the SPONSOR config in the script to swap in a real sponsor.
   ============================================================ -->
 <style>
   #mira-widget {
@@ -2130,6 +2133,52 @@ section:not(.church-collapsed) .church-toggle .day-chevron svg{transform:rotate(
     opacity: 0.55;
     cursor: default;
   }
+  /* Sponsor strip: sits directly under the collapsed widget (widget top
+     12px + card height 118px = 130px, so the strip starts at 138px) with
+     its right edge aligned to the widget's. Always visible — even when
+     Mira herself is hidden for the day — except while the talk panel is
+     open. A lightened berry tint stands in for var(--berry) on the name
+     link: the page's #9e1b32 is too dark to read on this dark card. */
+  #mira-sponsor {
+    position: fixed;
+    top: 138px;
+    right: 12px;
+    z-index: 9998;
+    max-width: 190px;
+    padding: 6px 9px;
+    background: rgba(18, 22, 20, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 10px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+    -webkit-backdrop-filter: blur(3px);
+    backdrop-filter: blur(3px);
+    color: #e7e5e4;
+    font-family: inherit;
+    font-size: 11.5px;
+    line-height: 1.45;
+    text-align: right;
+    -webkit-tap-highlight-color: transparent;
+  }
+  #mira-sponsor .mira-sponsor-name {
+    color: #ef829c;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  #mira-sponsor .mira-sponsor-cta {
+    color: rgba(231, 229, 228, 0.62);
+    font-size: 11px;
+    text-decoration: none;
+  }
+  @media (max-width: 480px) {
+    #mira-sponsor {
+      max-width: 150px;
+      padding: 5px 7px;
+      font-size: 10.5px;
+    }
+    #mira-sponsor .mira-sponsor-cta {
+      font-size: 10px;
+    }
+  }
   /* Brief pulse on a card Mira pulls up for the visitor (tool calls). */
   .event.mira-highlight {
     outline: 4px solid var(--berry, #9e1b32);
@@ -2167,6 +2216,18 @@ section:not(.church-collapsed) .church-toggle .day-chevron svg{transform:rotate(
   const TOKEN_ENDPOINT = "https://nuance-token.vercel.app/api/nuance-token";
   // ==========================================================
 
+  // Sponsor strip (the "powered by" card under the widget). Until a real
+  // sponsor signs, it carries Dan's Instagram as a house promo and the
+  // "Sponsor Mira" line doubles as the for-sale sign. Swapping in a real
+  // sponsor = editing these values only.
+  const SPONSOR = {
+    label: "Mira is powered by",
+    name: "@dancuschieri",
+    url: "https://www.instagram.com/dancuschieri",
+    cta: "Sponsor Mira — your business here",
+    ctaUrl: "https://ig.me/m/dancuschieri",
+  };
+
   // The Nuance SDK loads lazily, only when a visitor taps TALK — a static
   // import here would block (or kill) this whole script, including the
   // credit-visibility check below, whenever the CDN is slow or blocked.
@@ -2195,6 +2256,38 @@ section:not(.church-collapsed) .church-toggle .day-chevron svg{transform:rotate(
   const statusEl = document.querySelector("#mira-status");
   const timerEl = document.querySelector("#mira-timer");
   const hangupBtn = document.querySelector("#mira-hangup");
+
+  // --- Sponsor strip ---------------------------------------------------------
+  // Built and shown immediately, BEFORE and INDEPENDENT of the credit
+  // check below: the strip stays on the page even when Mira herself is
+  // hidden because the day's credits are out (which is when the slot
+  // matters most). It only tucks away while the talk panel is open —
+  // openPanel()/closePanel() and hideWidgetCompletely() manage that.
+  const sponsorEl = document.createElement("aside");
+  sponsorEl.id = "mira-sponsor";
+  const sponsorLine1 = document.createElement("div");
+  sponsorLine1.append(document.createTextNode(SPONSOR.label + " "));
+  const sponsorName = document.createElement("a");
+  sponsorName.className = "mira-sponsor-name";
+  sponsorName.href = SPONSOR.url;
+  sponsorName.target = "_blank";
+  sponsorName.rel = "noopener";
+  sponsorName.textContent = SPONSOR.name;
+  sponsorLine1.appendChild(sponsorName);
+  const sponsorLine2 = document.createElement("div");
+  const sponsorCta = document.createElement("a");
+  sponsorCta.className = "mira-sponsor-cta";
+  sponsorCta.href = SPONSOR.ctaUrl;
+  sponsorCta.target = "_blank";
+  sponsorCta.rel = "noopener";
+  sponsorCta.textContent = SPONSOR.cta;
+  sponsorLine2.appendChild(sponsorCta);
+  sponsorEl.append(sponsorLine1, sponsorLine2);
+  document.body.appendChild(sponsorEl);
+
+  function setSponsorVisible(visible) {
+    sponsorEl.style.display = visible ? "" : "none";
+  }
 
   // --- Free-credit shutoff -------------------------------------------------
   // Dan's rule: Mira is on the page only while the day's free credits last.
@@ -2225,6 +2318,8 @@ section:not(.church-collapsed) .church-toggle .day-chevron svg{transform:rotate(
     stopCountdown();
     panel.classList.remove("open");
     widgetEl.style.display = "none";
+    // Mira goes away; the sponsor strip does not.
+    setSponsorVisible(true);
   }
 
   function showWidget() {
@@ -2299,11 +2394,13 @@ section:not(.church-collapsed) .church-toggle .day-chevron svg{transform:rotate(
   function openPanel() {
     card.style.display = "none";
     panel.classList.add("open");
+    setSponsorVisible(false); // the panel occupies the strip's space
   }
 
   function closePanel() {
     panel.classList.remove("open");
     card.style.display = "";
+    setSponsorVisible(true);
   }
 
   async function endConversation(message) {
