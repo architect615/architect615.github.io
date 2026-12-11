@@ -2150,6 +2150,16 @@ section:not(.church-collapsed) .church-toggle .day-chevron svg{transform:rotate(
     opacity: 0.55;
     cursor: default;
   }
+  /* Brief pulse on a card Mira pulls up for the visitor (tool calls). */
+  .event.mira-highlight {
+    outline: 4px solid var(--berry, #9e1b32);
+    outline-offset: 3px;
+    animation: mira-pulse 0.85s ease-in-out 3;
+  }
+  @keyframes mira-pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(158, 27, 50, 0); }
+    50% { box-shadow: 0 0 0 10px rgba(158, 27, 50, 0.28); }
+  }
 </style>
 <!-- Starts hidden: the script reveals it only when the status endpoint
      confirms free credits remain for today. -->
@@ -2379,6 +2389,308 @@ section:not(.church-collapsed) .church-toggle .day-chevron svg{transform:rotate(
     return data.token;
   }
 
+  // --- Page tools ------------------------------------------------------------
+  // The token server declares five tools on every session (show_event,
+  // add_favorite, remove_favorite, show_favorites, show_all_events); the
+  // SDK hands Mira's calls to the handler registered in startConversation.
+  // Everything here works through the page's OWN controls — real clicks on
+  // the heart button and the Favorites bar, the search box's own apply()
+  // refresh — so page state (localStorage favorites, counts, day groups)
+  // stays exactly as if the visitor had tapped it themselves.
+
+  function normTitle(s) {
+    return String(s || "")
+      .replace(/&/g, " and ")
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  function pageCards() {
+    return Array.prototype.slice.call(
+      document.querySelectorAll("#events .event, #churchEvents .event")
+    );
+  }
+
+  function cardTitle(card) {
+    const h = card.querySelector("h3");
+    return h ? h.textContent.trim() : "";
+  }
+
+  // Exact normalized match first, then a contains match; first hit in DOM
+  // order (the soonest event) wins. A near match is tracked only so the
+  // not-found reply can name the closest alternative.
+  function findCard(rawTitle) {
+    const cards = pageCards();
+    const want = normTitle(rawTitle);
+    if (!want) return { card: null, near: null };
+    for (const card of cards) {
+      if (normTitle(cardTitle(card)) === want) return { card, near: null };
+    }
+    for (const card of cards) {
+      const t = normTitle(cardTitle(card));
+      if (t && (t.includes(want) || want.includes(t))) {
+        return { card, near: null };
+      }
+    }
+    let near = null;
+    const firstWord = want.split(" ")[0];
+    if (firstWord && firstWord.length >= 3) {
+      for (const card of cards) {
+        if (normTitle(cardTitle(card)).includes(firstWord)) {
+          near = card;
+          break;
+        }
+      }
+    }
+    return { card: null, near };
+  }
+
+  function notFound(title, near) {
+    let message = `I couldn't find an event called '${title}' on the page.`;
+    if (near) {
+      message +=
+        ` The closest match I see is '${cardTitle(near)}' — ` +
+        "ask me to show that one instead.";
+    }
+    return { error: { message } };
+  }
+
+  function favSet() {
+    if (window.__favSet) return window.__favSet;
+    try {
+      return new Set(JSON.parse(localStorage.getItem("favs:holiday") || "[]"));
+    } catch {
+      return new Set();
+    }
+  }
+
+  function isFav(card) {
+    const btn = card.querySelector(".fav-btn");
+    if (btn) return btn.classList.contains("is-fav");
+    const id = card.getAttribute("data-favid");
+    return !!(id && favSet().has(id));
+  }
+
+  function pageRefresh() {
+    // The page re-runs its filter/paint pass when the search box fires
+    // 'input' — its own favorites code refreshes exactly the same way.
+    const s = document.querySelector("#search");
+    if (s) s.dispatchEvent(new Event("input", { bubbles: true }));
+  }
+
+  function resetPageView() {
+    // Back to the full, unfiltered list using the page's own controls.
+    if (window.__favOnly) {
+      const bar =
+        document.querySelector(".fav-bar") ||
+        document.querySelector(".fav-view-btn");
+      if (bar) bar.click(); // the bar's own handler leaves the favorites view
+    }
+    const search = document.querySelector("#search");
+    if (search && search.value) search.value = "";
+    const city = document.querySelector("#cityFilter");
+    if (city && city.value !== "all") {
+      city.value = "all";
+      city.dispatchEvent(new Event("change", { bubbles: true }));
+    }
+    const allBtn = document.querySelector('.filter[data-filter="all"]');
+    if (allBtn && allBtn.getAttribute("aria-pressed") !== "true") {
+      allBtn.click();
+    }
+    pageRefresh();
+  }
+
+  function bringIntoView(card) {
+    // Church events live in their own collapsible section.
+    if (card.closest("#churchEvents")) {
+      if (typeof window.__churchSetOpen === "function") {
+        window.__churchSetOpen(true);
+      }
+    }
+    const section = card.closest(".day-group");
+    if (section) {
+      if (section.classList.contains("collapsed")) {
+        const toggle = section.querySelector(".day-toggle");
+        if (toggle) toggle.click();
+      }
+      // An open day can still preview-fold every card past the third (the
+      // card itself is display:none) — the group's own "Show N more
+      // events" button unfolds it.
+      if (card.style.display === "none") {
+        const more = section.querySelector(".day-more-btn");
+        if (more) {
+          more.click();
+        } else {
+          const toggle = section.querySelector(".day-toggle");
+          if (toggle) toggle.click(); // a preview day's toggle clears the fold
+        }
+      }
+    }
+    requestAnimationFrame(() => {
+      card.scrollIntoView({ behavior: "smooth", block: "center" });
+      card.classList.add("mira-highlight");
+      setTimeout(() => card.classList.remove("mira-highlight"), 2600);
+    });
+  }
+
+  function toolShowEvent(args) {
+    const title = (args && args.title) || "";
+    const { card, near } = findCard(title);
+    if (!card) return notFound(title, near);
+    resetPageView();
+    bringIntoView(card);
+    return {
+      ok: true,
+      message: `Showing '${cardTitle(card)}' on the page now — it's highlighted.`,
+    };
+  }
+
+  function toolAddFavorite(args) {
+    const title = (args && args.title) || "";
+    const { card, near } = findCard(title);
+    if (!card) return notFound(title, near);
+    const name = cardTitle(card);
+    const already = isFav(card);
+    if (!already) {
+      const btn = card.querySelector(".fav-btn");
+      if (btn) {
+        btn.click(); // the heart's own handler saves + repaints the count
+      } else {
+        // A card with no photo has no heart button; save it the same way
+        // the page does — id into the set, set into localStorage.
+        const id = card.getAttribute("data-favid");
+        if (id && window.__favSet) {
+          window.__favSet.add(id);
+          try {
+            localStorage.setItem(
+              "favs:holiday",
+              JSON.stringify(Array.from(window.__favSet))
+            );
+          } catch { /* ignore */ }
+        }
+      }
+    }
+    resetPageView();
+    bringIntoView(card);
+    if (!isFav(card)) {
+      return {
+        error: {
+          message:
+            `I tried to save '${name}' but it didn't stick — ` +
+            "try tapping its heart button on the page.",
+        },
+      };
+    }
+    const n = favSet().size;
+    return {
+      ok: true,
+      message: already
+        ? `'${name}' was already in your favorites — showing it on the page. You have ${n} saved.`
+        : `Saved '${name}' to your favorites — you now have ${n} saved.`,
+    };
+  }
+
+  function toolRemoveFavorite(args) {
+    const title = (args && args.title) || "";
+    const { card, near } = findCard(title);
+    if (!card) return notFound(title, near);
+    const name = cardTitle(card);
+    if (!isFav(card)) {
+      return {
+        ok: true,
+        message:
+          `'${name}' isn't in your favorites, so there was nothing to remove. ` +
+          `You have ${favSet().size} saved.`,
+      };
+    }
+    const btn = card.querySelector(".fav-btn");
+    if (btn) {
+      btn.click();
+    } else {
+      const id = card.getAttribute("data-favid");
+      if (id && window.__favSet) {
+        window.__favSet.delete(id);
+        try {
+          localStorage.setItem(
+            "favs:holiday",
+            JSON.stringify(Array.from(window.__favSet))
+          );
+        } catch { /* ignore */ }
+      }
+    }
+    if (isFav(card)) {
+      return {
+        error: {
+          message:
+            `I tried to remove '${name}' from your favorites but it didn't work — ` +
+            "try tapping its heart button on the page.",
+        },
+      };
+    }
+    return {
+      ok: true,
+      message: `Removed '${name}' from your favorites — you now have ${favSet().size} saved.`,
+    };
+  }
+
+  function toolShowFavorites() {
+    const n = favSet().size;
+    if (!n) {
+      return {
+        error: {
+          message:
+            "You don't have any favorites saved yet — tap the heart on any event to save it.",
+        },
+      };
+    }
+    if (!window.__favOnly) {
+      const bar =
+        document.querySelector(".fav-bar") ||
+        document.querySelector(".fav-view-btn");
+      if (bar) bar.click(); // the bar's own handler switches the view
+    }
+    return {
+      ok: true,
+      message:
+        n === 1
+          ? "Showing your favorites — you have 1 event saved."
+          : `Showing your favorites — you have ${n} events saved.`,
+    };
+  }
+
+  function toolShowAllEvents() {
+    resetPageView();
+    return { ok: true, message: "Showing the full event list again." };
+  }
+
+  // Every call gets an answer: a plain object on success, { error } when
+  // the page couldn't do it, so Mira relays what actually happened.
+  async function runTool(call) {
+    try {
+      const args = (call && call.arguments) || {};
+      switch (call && call.name) {
+        case "show_event":
+          return toolShowEvent(args);
+        case "add_favorite":
+          return toolAddFavorite(args);
+        case "remove_favorite":
+          return toolRemoveFavorite(args);
+        case "show_favorites":
+          return toolShowFavorites();
+        case "show_all_events":
+          return toolShowAllEvents();
+        default:
+          return {
+            error: { message: "I don't have a way to do that on the page." },
+          };
+      }
+    } catch {
+      return { error: { message: "That didn't work on the page just now." } };
+    }
+  }
+
   async function startConversation() {
     if (offToday) return;
     if (Date.now() < busyUntil) {
@@ -2406,6 +2718,15 @@ section:not(.church-collapsed) .church-toggle .day-chevron svg{transform:rotate(
         // Visitors talk with their mic only — camera stays off.
         mediaDevices: { cameraEnabled: false },
         maxSessionSeconds: MAX_SECONDS,
+      });
+
+      // Mira's page tools: the token server declared them at mint time;
+      // answer every call with what actually happened on the page.
+      conversation.onToolCall(async (call) => {
+        const result = await runTool(call);
+        try {
+          await conversation.sendToolResult(call.callId, result);
+        } catch { /* the conversation ended before the answer landed */ }
       });
 
       conversation.onChange((event) => {
