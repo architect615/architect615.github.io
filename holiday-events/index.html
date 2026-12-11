@@ -331,7 +331,7 @@ section:not(.church-collapsed) .church-toggle .day-chevron svg{transform:rotate(
       <span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-4.5 7-11a7 7 0 1 0-14 0c0 6.5 7 11 7 11Z"/><circle cx="12" cy="10" r="2"/></svg>Within ~50 miles of Franklin, TN</span>
       <span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="1"/><path d="M7 3v4M17 3v4M3 10h18"/></svg>160 events + 30 church events</span>
     </div>
-    <p class="last-updated">Last updated: Thursday, December 10, 2026 · 8:47 AM CT</p>
+    <p class="last-updated">Last updated: Thursday, December 10, 2026 · 6:53 PM CT</p>
       <p class="submit-note" id="submitNote" role="button" tabindex="0">Know of a holiday event we missed? <strong>Tap here</strong> — or use the chat bubble in the bottom-right corner — and send us the details. We'll add it after a quick check.</p>
   </div>
 </header>
@@ -2016,9 +2016,6 @@ section:not(.church-collapsed) .church-toggle .day-chevron svg{transform:rotate(
   endpoint confirms Dan still has free credits for the day. When the
   credits run out, the widget removes itself until the next UTC day.
   ============================================================ -->
-<script type="importmap">
-  { "imports": { "@nuancelabs/js-sdk": "https://esm.sh/@nuancelabs/js-sdk@0.40.0" } }
-</script>
 <style>
   #mira-widget {
     position: fixed;
@@ -2160,7 +2157,16 @@ section:not(.church-collapsed) .church-toggle .day-chevron svg{transform:rotate(
   const TOKEN_ENDPOINT = "https://nuance-token.vercel.app/api/nuance-token";
   // ==========================================================
 
-  import { createNuanceConversation } from "@nuancelabs/js-sdk";
+  // The Nuance SDK loads lazily, only when a visitor taps TALK — a static
+  // import here would block (or kill) this whole script, including the
+  // credit-visibility check below, whenever the CDN is slow or blocked.
+  let sdkPromise = null;
+  function loadSdk() {
+    if (!sdkPromise) {
+      sdkPromise = import("https://esm.sh/@nuancelabs/js-sdk@0.40.0");
+    }
+    return sdkPromise;
+  }
 
   const MAX_SECONDS = 120; // Dan's rule: two minutes max per visitor.
   const INTRO_INSTRUCTIONS =
@@ -2187,7 +2193,13 @@ section:not(.church-collapsed) .church-toggle .day-chevron svg{transform:rotate(
   // start later fails because the credits just ran out, the widget hides
   // itself completely and stays hidden in this browser until the next UTC
   // day (credits reset at 00:00 UTC).
-  const STATUS_ENDPOINT = TOKEN_ENDPOINT.replace("nuance-token", "nuance-status");
+  // NOTE: replace only the path — a bare "nuance-token" replace hits the
+  // subdomain first and produces a nonexistent host (that bug kept the
+  // widget hidden on every load until 2026-12-10).
+  const STATUS_ENDPOINT = TOKEN_ENDPOINT.replace(
+    "/api/nuance-token",
+    "/api/nuance-status"
+  );
   const offKey = "mira-credits-off-date";
   const utcToday = () => new Date().toISOString().slice(0, 10);
   let offToday = false;
@@ -2368,6 +2380,7 @@ section:not(.church-collapsed) .church-toggle .day-chevron svg{transform:rotate(
     introSent = false;
 
     try {
+      const { createNuanceConversation } = await loadSdk();
       conversation = createNuanceConversation({
         token: fetchToken,
         // Visitors talk with their mic only — camera stays off.

@@ -2036,9 +2036,6 @@ section:not(.church-collapsed) .church-toggle .day-chevron svg{transform:rotate(
   endpoint confirms Dan still has free credits for the day. When the
   credits run out, the widget removes itself until the next UTC day.
   ============================================================ -->
-<script type="importmap">
-  { "imports": { "@nuancelabs/js-sdk": "https://esm.sh/@nuancelabs/js-sdk@0.40.0" } }
-</script>
 <style>
   #mira-widget {
     position: fixed;
@@ -2180,7 +2177,16 @@ section:not(.church-collapsed) .church-toggle .day-chevron svg{transform:rotate(
   const TOKEN_ENDPOINT = "https://nuance-token.vercel.app/api/nuance-token";
   // ==========================================================
 
-  import { createNuanceConversation } from "@nuancelabs/js-sdk";
+  // The Nuance SDK loads lazily, only when a visitor taps TALK — a static
+  // import here would block (or kill) this whole script, including the
+  // credit-visibility check below, whenever the CDN is slow or blocked.
+  let sdkPromise = null;
+  function loadSdk() {
+    if (!sdkPromise) {
+      sdkPromise = import("https://esm.sh/@nuancelabs/js-sdk@0.40.0");
+    }
+    return sdkPromise;
+  }
 
   const MAX_SECONDS = 120; // Dan's rule: two minutes max per visitor.
   const INTRO_INSTRUCTIONS =
@@ -2207,7 +2213,13 @@ section:not(.church-collapsed) .church-toggle .day-chevron svg{transform:rotate(
   // start later fails because the credits just ran out, the widget hides
   // itself completely and stays hidden in this browser until the next UTC
   // day (credits reset at 00:00 UTC).
-  const STATUS_ENDPOINT = TOKEN_ENDPOINT.replace("nuance-token", "nuance-status");
+  // NOTE: replace only the path — a bare "nuance-token" replace hits the
+  // subdomain first and produces a nonexistent host (that bug kept the
+  // widget hidden on every load until 2026-12-10).
+  const STATUS_ENDPOINT = TOKEN_ENDPOINT.replace(
+    "/api/nuance-token",
+    "/api/nuance-status"
+  );
   const offKey = "mira-credits-off-date";
   const utcToday = () => new Date().toISOString().slice(0, 10);
   let offToday = false;
@@ -2388,6 +2400,7 @@ section:not(.church-collapsed) .church-toggle .day-chevron svg{transform:rotate(
     introSent = false;
 
     try {
+      const { createNuanceConversation } = await loadSdk();
       conversation = createNuanceConversation({
         token: fetchToken,
         // Visitors talk with their mic only — camera stays off.
