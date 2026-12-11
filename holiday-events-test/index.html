@@ -2365,16 +2365,11 @@ section:not(.church-collapsed) .church-toggle .day-chevron svg{transform:rotate(
   }
 
   async function fetchToken() {
-    let res;
-    try {
-      res = await fetch(TOKEN_ENDPOINT, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ end_user_id: endUserId }),
-      });
-    } catch (e) {
-      throw new Error("TOKEN FETCH FAILED: " + e.message);
-    }
+    const res = await fetch(TOKEN_ENDPOINT, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ end_user_id: endUserId }),
+    });
     const data = await res.json().catch(() => ({}));
     if (!res.ok || !data.token) {
       const err = new Error(data.error || `token request failed (${res.status})`);
@@ -2405,12 +2400,7 @@ section:not(.church-collapsed) .church-toggle .day-chevron svg{transform:rotate(
     introSent = false;
 
     try {
-      let createNuanceConversation;
-      try {
-        ({ createNuanceConversation } = await loadSdk());
-      } catch (e) {
-        throw new Error("SDK LOAD FAILED: " + e.message);
-      }
+      const { createNuanceConversation } = await loadSdk();
       conversation = createNuanceConversation({
         token: fetchToken,
         // Visitors talk with their mic only — camera stays off.
@@ -2463,10 +2453,8 @@ section:not(.church-collapsed) .church-toggle .day-chevron svg{transform:rotate(
             "Chrome instead, then tap TALK and Allow the microphone."
         );
       } else {
-        setStatus(
-          "DEBUG ERROR [" + (err && err.name) + "]: " + (err && err.message) +
-            (err && err.code ? " (code: " + err.code + ")" : "")
-        );
+        setStatus("Couldn't connect just now — please try again in a bit.");
+        setTimeout(closePanel, 3500);
       }
     }
   }
