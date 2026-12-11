@@ -331,7 +331,7 @@ section:not(.church-collapsed) .church-toggle .day-chevron svg{transform:rotate(
       <span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-4.5 7-11a7 7 0 1 0-14 0c0 6.5 7 11 7 11Z"/><circle cx="12" cy="10" r="2"/></svg>Within ~50 miles of Franklin, TN</span>
       <span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="1"/><path d="M7 3v4M17 3v4M3 10h18"/></svg>160 events + 30 church events</span>
     </div>
-    <p class="last-updated">Last updated: Thursday, December 10, 2026 · 6:53 PM CT</p>
+    <p class="last-updated">Last updated: Thursday, December 10, 2026 · 7:02 PM CT</p>
       <p class="submit-note" id="submitNote" role="button" tabindex="0">Know of a holiday event we missed? <strong>Tap here</strong> — or use the chat bubble in the bottom-right corner — and send us the details. We'll add it after a quick check.</p>
   </div>
 </header>
@@ -2423,6 +2423,15 @@ section:not(.church-collapsed) .church-toggle .day-chevron svg{transform:rotate(
         handleCreditsExhausted();
       } else if (err?.code === "busy" || isBusyError(err)) {
         handleBusy();
+      } else if (err?.name === "MediaAccessError") {
+        // The SDK asks for the microphone before it connects, and in-app
+        // browsers (Instagram/Facebook webviews) usually can't grant it.
+        // Leave the panel open so the visitor can actually read this.
+        setStatus(
+          "Mira needs microphone access to talk with you. If you're viewing " +
+            "this inside Instagram or Facebook, open this page in Safari or " +
+            "Chrome instead, then tap TALK and Allow the microphone."
+        );
       } else {
         setStatus("Couldn't connect just now — please try again in a bit.");
         setTimeout(closePanel, 3500);
