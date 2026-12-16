@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-16T14:48:07+00:00",
+ "generated_at": "2026-12-16T15:02:07+00:00",
  "events": [
   {
    "title": "A Country Christmas + ICE! “Home Alone”",
@@ -434,6 +434,46 @@
    "details": "An evening of worship and reflection by candlelight at Hendersonville Church of Christ."
   },
   {
+   "title": "Carols by Candlelight — Smyrna",
+   "date_text": "Dec 16 · 7:00 PM",
+   "start": "2026-12-16T19:00",
+   "end": "2026-12-16T20:00",
+   "location": "14119 Old Nashville Hwy · Smyrna, TN",
+   "details": "A carols-by-candlelight worship service in Smyrna — an evening of carols and candlelight at 14119 Old Nashville Hwy. (The listing doesn’t name the host church.)"
+  },
+  {
+   "title": "A Holiday to Remember — Belmont Mansion",
+   "date_text": "Dec 16 · 7:30 PM",
+   "start": "2026-12-16T19:30",
+   "end": "2026-12-16T21:00",
+   "location": "Belmont Mansion · 1900 Belmont Blvd · Nashville, TN",
+   "details": "David Alford performs Truman Capote’s beloved holiday stories inside Belmont Mansion — four evenings: Dec 16, 20, 21 & 22."
+  },
+  {
+   "title": "SIXWIRE & Friends Christmas Show with Daniel Childs",
+   "date_text": "Dec 16 · 7:30 PM",
+   "start": "2026-12-16T19:30",
+   "end": "2026-12-16T21:30",
+   "location": "3rd and Lindsley · 818 3rd Ave S · Nashville, TN",
+   "details": "Sixwire & Friends bring their Christmas show to 3rd and Lindsley, with special guest Daniel Childs — an all-ages night of holiday favorites. Doors at 6 PM."
+  },
+  {
+   "title": "Fun Happenings Christmas Celebration & Charity Toy Drive",
+   "date_text": "Dec 17 · 6:00 PM",
+   "start": "2026-12-17T18:00",
+   "end": "2026-12-17T21:30",
+   "location": "Ember & Oak at the Grove at Whites Creek · 4127 Whites Creek Pike · Nashville, TN",
+   "details": "A Christmas celebration and charity toy drive in Whites Creek, hosted by Fun Happenings at Ember & Oak at the Grove at Whites Creek."
+  },
+  {
+   "title": "Jon Pardi: The Christmas Show",
+   "date_text": "Dec 17 · 7:30 PM",
+   "start": "2026-12-17T19:30",
+   "end": "2026-12-17T21:30",
+   "location": "The Truth · 440 Chestnut St · Nashville, TN",
+   "details": "One night only: Jon Pardi’s Christmas show at The Truth in Nashville — holiday favorites and country hits, benefiting Monroe Carell Jr. Children’s Hospital at Vanderbilt."
+  },
+  {
    "title": "Christmas at Patterson",
    "date_text": "Dec 18 – Dec 19",
    "start": "2026-12-18",
@@ -506,6 +546,14 @@
    "details": "Brentwood Baptist's Christmas concert — five performances centered on the hope of Jesus' birth: Fri Dec 18 at 7pm, and Sat Dec 19 & Sun Dec 20 at 3 & 6pm. Tickets $7 (limit 10 per account)."
   },
   {
+   "title": "Journey to Bethlehem — Live Drive-Thru Nativity, Lebanon",
+   "date_text": "Dec 18 · 7:00 PM",
+   "start": "2026-12-18T19:00",
+   "end": "2026-12-18T20:30",
+   "location": "522 Castle Heights Ave · Lebanon, TN",
+   "details": "A live drive-thru nativity in Lebanon — ten scenes telling the Christmas story, experienced from the warmth of your car."
+  },
+  {
    "title": "Tennessee Christmas",
    "date_text": "Dec 18 · 7:00 PM",
    "start": "2026-12-18T19:00",
@@ -520,6 +568,14 @@
    "end": "2026-12-21",
    "location": "The Franklin Theatre · 419 Main St · Franklin, TN",
    "details": "Christmas with the King: a holiday tribute to Elvis at The Franklin Theatre. Sells out every year."
+  },
+  {
+   "title": "Breakfast with Santa — Murfreesboro",
+   "date_text": "Dec 19 · 8:30 AM",
+   "start": "2026-12-19T08:30",
+   "end": "2026-12-19T11:30",
+   "location": "405 S. Maney Ave · Murfreesboro, TN",
+   "details": "Breakfast with Santa in Murfreesboro at 405 S. Maney Ave — see the event page for what’s included."
   },
   {
    "title": "Blitzen Bash — Hidden Gem Farmers Market, Spring Hill",
@@ -554,12 +610,28 @@
    "details": "Nashville’s only Celtic Christmas craft market, in Expo 3 at The Fairgrounds: bagpipers and Celtic music, handmade gifts from local makers, a genealogy booth, and food and drink. Saturday 10am–5pm, Sunday 11am–4pm."
   },
   {
+   "title": "Holiday Market — The Shoppes at Old Hickory Social",
+   "date_text": "Dec 19 · 10:00 AM",
+   "start": "2026-12-19T10:00",
+   "end": "2026-12-19T17:00",
+   "location": "The Shoppes at Old Hickory Social · 1241 Robinson Rd · Old Hickory, TN",
+   "details": "A two-day holiday market in Old Hickory: handmade goods, free gift wrapping, and hourly door prizes."
+  },
+  {
    "title": "Made Market: Franklin Holiday Market",
    "date_text": "Dec 19 · 10:00 AM",
    "start": "2026-12-19T10:00",
    "end": "2026-12-19T17:00",
    "location": "Liberty Hall · The Factory at Franklin · 230 Franklin Rd · Franklin, TN",
    "details": "A curated makers market in Liberty Hall at the Factory at Franklin — $5 for adults, kids 15 and under free, free parking."
+  },
+  {
+   "title": "Santa & Mrs. Claus are in the ‘House! — Spring Hill",
+   "date_text": "Dec 19 · 10:00 AM",
+   "start": "2026-12-19T10:00",
+   "end": "2026-12-19T11:00",
+   "location": "2001 Campbell Station Pkwy · Suite C12 · Spring Hill, TN",
+   "details": "Santa & Mrs. Claus visit Spring Hill — stop by 2001 Campbell Station Pkwy for photos and hellos."
   },
   {
    "title": "The Holiday Drop — Community Toy Drive at NMAAM",
@@ -586,12 +658,36 @@
    "details": "One last chance to shop local artisans and small businesses before Christmas, at the Hatchery at Acme Feed & Seed on Broadway. Free."
   },
   {
+   "title": "Fun with Santa — Stones River Town Centre",
+   "date_text": "Dec 19 · 11:00 AM",
+   "start": "2026-12-19T11:00",
+   "end": "2026-12-19T13:00",
+   "location": "Stones River Town Centre · 1720 Old Fort Pkwy · Murfreesboro, TN",
+   "details": "Santa sets up in Center Court at Stones River Town Centre in Murfreesboro for a free visit — bring the kids and your camera."
+  },
+  {
    "title": "Wreaths Across America — Nashville National Cemetery",
    "date_text": "Dec 19 · 11:00 AM",
    "start": "2026-12-19T11:00",
    "end": "2026-12-19T13:00",
    "location": "Nashville National Cemetery · Madison, TN",
    "details": "Volunteer wreath-laying at Nashville National Cemetery: ceremony at 11 AM sharp (arrive 10–10:30 AM), then wreath placement. Free, all ages — register on the organizer page."
+  },
+  {
+   "title": "Santa Visits Learning Express! — Franklin",
+   "date_text": "Dec 19 · 12:00 PM",
+   "start": "2026-12-19T12:00",
+   "end": "2026-12-19T13:00",
+   "location": "Learning Express Toys · 420 Cool Springs Blvd #120 · Franklin, TN",
+   "details": "Santa stops by Learning Express Toys in Cool Springs, Franklin, for photos and wish lists."
+  },
+  {
+   "title": "Christmas Candlelight Concert — Bradley’s Creek Baptist Church, Lascassas",
+   "date_text": "Dec 19 · 4:00 PM",
+   "start": "2026-12-19T16:00",
+   "end": "2026-12-19T17:30",
+   "location": "Bradley’s Creek Baptist Church · 8505 Bradley Creek Rd · Lascassas, TN",
+   "details": "A Christmas candlelight concert with musicians from the Tennessee Philharmonic — traditional carols and hymns, with a reception after. Free, no tickets needed."
   },
   {
    "title": "Santa at the Sandbox",
@@ -616,6 +712,30 @@
    "end": "2026-12-19T21:30",
    "location": "Wynnewood · 210 Old Highway 25 · Castalian Springs, TN",
    "details": "A Victorian Christmas at Wynnewood by candlelight: tour the stately log home and inn decked in greenery, hear historical carols performed by the Traveling Caudells, and try a 19th-century Christmas treat. Tickets are extremely limited; the…"
+  },
+  {
+   "title": "An American Christmas — Belmont Mansion",
+   "date_text": "Dec 19 · 7:00 PM",
+   "start": "2026-12-19T19:00",
+   "end": "2026-12-19T20:30",
+   "location": "Belmont Mansion · 1900 Belmont Blvd · Nashville, TN",
+   "details": "A Christmas concert at Belmont Mansion — holiday music in the historic mansion, Saturday evening with a second performance Sunday afternoon."
+  },
+  {
+   "title": "Holiday Mini Market & Open Mic — Union Hill Trading Post",
+   "date_text": "Dec 20 · 2:00 PM",
+   "start": "2026-12-20T14:00",
+   "end": "2026-12-20T18:00",
+   "location": "Union Hill Trading Post · 1766 Union Hill Rd · Goodlettsville, TN",
+   "details": "A holiday mini market at Union Hill Trading Post in Goodlettsville — local vendors, no cover, and an open mic from 5 PM."
+  },
+  {
+   "title": "Longest Night Candlelight Service of Hope — Franklin",
+   "date_text": "Dec 20 · 4:00 PM",
+   "start": "2026-12-20T16:00",
+   "end": "2026-12-20T17:00",
+   "location": "2419 Bethlehem Loop Rd · Franklin, TN",
+   "details": "A candlelight service of hope on the longest night of the year — a quieter Christmas service for anyone carrying grief or loss this season."
   },
   {
    "title": "Chosen Road's Appalachian Christmas",
@@ -770,12 +890,28 @@
    "details": "Two one-hour candlelight Christmas Eve services at Christ Covenant in Franklin, with a “Happy Birthday Jesus” kids' celebration for ages 6 weeks–5 years."
   },
   {
+   "title": "Candlelight Christmas Eve Service — Immanuel Anglican, Columbia",
+   "date_text": "Dec 24 · 4:00 PM",
+   "start": "2026-12-24T16:00",
+   "end": "2026-12-24T17:00",
+   "location": "Memorial Building · 308 W 7th St · Columbia, TN",
+   "details": "A candlelight Christmas Eve service with Immanuel Anglican at Columbia’s Memorial Building."
+  },
+  {
    "title": "Christmas Eve Candlelight Service — Open Bible Assembly",
    "date_text": "Dec 24 · 4:00 PM",
    "start": "2026-12-24T16:00",
    "end": "2026-12-24T17:00",
    "location": "Open Bible Assembly · 938 Main St · McEwen, TN",
    "details": "A Christmas Eve candlelight service at Open Bible Assembly in McEwen."
+  },
+  {
+   "title": "Christmas Eve Service — Old Hickory Church of the Nazarene",
+   "date_text": "Dec 24 · 4:30 PM",
+   "start": "2026-12-24T16:30",
+   "end": "2026-12-24T17:30",
+   "location": "Old Hickory Church of the Nazarene · 605 Jones St · Old Hickory, TN",
+   "details": "A Christmas Eve service at Old Hickory Church of the Nazarene on Jones St."
   },
   {
    "title": "Candlelight Christmas Eve Service — Edgehill UMC",
@@ -786,12 +922,44 @@
    "details": "A candlelight Christmas Eve service at Edgehill United Methodist Church in Nashville."
   },
   {
+   "title": "Candlelight Christmas Eve Service — Madison Christian Church",
+   "date_text": "Dec 24 · 5:00 PM",
+   "start": "2026-12-24T17:00",
+   "end": "2026-12-24T18:00",
+   "location": "Madison Christian Church · Madison, TN",
+   "details": "A candlelight Christmas Eve service at Madison Christian Church."
+  },
+  {
+   "title": "Christmas Eve Candlelight & Communion — Lebanon First United Methodist Church",
+   "date_text": "Dec 24 · 5:00 PM",
+   "start": "2026-12-24T17:00",
+   "end": "2026-12-24T18:00",
+   "location": "Lebanon First United Methodist Church · Lebanon, TN",
+   "details": "Christmas Eve candlelight and communion at Lebanon First UMC — services at 5 PM and 11 PM."
+  },
+  {
+   "title": "Christmas Eve Candlelight & Communion — Springfield First United Methodist Church",
+   "date_text": "Dec 24 · 5:00 PM",
+   "start": "2026-12-24T17:00",
+   "end": "2026-12-24T18:00",
+   "location": "Springfield First United Methodist Church · 511 S Oak St · Springfield, TN",
+   "details": "Christmas Eve candlelight and communion at Springfield First UMC on South Oak St."
+  },
+  {
    "title": "Christmas Eve Service — Christ Church Nashville",
    "date_text": "Dec 24 · 5:00 PM",
    "start": "2026-12-24T17:00",
    "end": "2026-12-24T18:00",
    "location": "Christ Church Nashville · 15354 Old Hickory Blvd · Nashville, TN",
    "details": "A candlelight Christmas Eve service at Christ Church Nashville. Free."
+  },
+  {
+   "title": "Christmas Eve Services — Nolensville First United Methodist Church",
+   "date_text": "Dec 24 · 5:00 PM",
+   "start": "2026-12-24T17:00",
+   "end": "2026-12-24T18:00",
+   "location": "Nolensville First United Methodist Church · 7316 Nolensville Rd · Nashville, TN",
+   "details": "Three Christmas Eve services at Nolensville First UMC: a 5 PM family service, a 7:30 PM contemporary service, and an 11 PM classic service."
   },
   {
    "title": "Christmas Eve at St. George's",
@@ -808,6 +976,14 @@
    "end": "2026-12-24T19:00",
    "location": "Saint Michael's Anglican Church · 105 Shiloh Rd · Gallatin, TN",
    "details": "A one-hour Christmas Eve service at Saint Michael's Anglican Church in Gallatin. Free."
+  },
+  {
+   "title": "Christmas Eve — Abiding Faith Lutheran Church, Smyrna",
+   "date_text": "Dec 24 · 7:00 PM",
+   "start": "2026-12-24T19:00",
+   "end": "2026-12-24T20:00",
+   "location": "Abiding Faith Lutheran Church · 10411 Old Nashville Hwy · Smyrna, TN",
+   "details": "A children’s Christmas Eve service at Abiding Faith Lutheran in Smyrna — carols, children, and candlelight."
   },
   {
    "title": "Die Hard (1988)",
