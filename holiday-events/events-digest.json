@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-18T14:44:51+00:00",
+ "generated_at": "2026-12-19T14:46:32+00:00",
  "events": [
   {
    "title": "A Country Christmas + ICE! “Home Alone”",
@@ -127,7 +127,7 @@
    "start": "2026-11-21",
    "end": "2026-12-24",
    "location": "The Streets of Indian Lake · 300 Indian Lake Blvd · Hendersonville, TN",
-   "details": "Santa sets up in Suite C-220 at The Streets of Indian Lake on select days through Dec 23 (Dec 18, 19, 20, 21, 22, 23 — hours vary by day). Walk-ins welcome; reservations at VisitSantaLand.com."
+   "details": "Santa sets up in Suite C-220 at The Streets of Indian Lake on select days through Dec 23 (Dec 19, 20, 21, 22, 23 — hours vary by day). Walk-ins welcome; reservations at VisitSantaLand.com."
   },
   {
    "title": "Nolensville Farmers Winter Market",
@@ -290,14 +290,6 @@
    "details": "Local vendors on the 3rd-floor Date Night Deck at Assembly Food Hall on Broadway — Fridays through Sundays, Dec 4–20, 11 AM–4 PM. Free entry."
   },
   {
-   "title": "Christmas at the Rutherford County Farmers Market",
-   "date_text": "Dec 4 · 8:00 AM",
-   "start": "2026-12-04T08:00",
-   "end": "2026-12-04T12:00",
-   "location": "Lane Agri-Park · 315 John R. Rice Blvd · Murfreesboro, TN",
-   "details": "The Rutherford County Farmers Market's Christmas-season Friday markets at Lane Agri-Park — winter produce, homemade foods, handmade goods and seasonal items. Final Christmas-season Friday: Dec 18."
-  },
-  {
    "title": "Elf (2003)",
    "date_text": "Fri, Dec 4",
    "start": "2026-12-04T18:00",
@@ -402,14 +394,6 @@
    "details": "The 16th year of Nashville's beloved Christmas residency — 12 performances across eight dates, with 3pm matinees Dec 19, 20, 22 and 23 alongside the 7:30pm shows. Sells out every year."
   },
   {
-   "title": "for KING + COUNTRY: A Drummer Boy Christmas",
-   "date_text": "Dec 15 – 18",
-   "start": "2026-12-15",
-   "end": "2026-12-19",
-   "location": "Grand Ole Opry House · 2804 Opryland Dr · Nashville, TN",
-   "details": "for KING + COUNTRY's A Drummer Boy Christmas — four nights at the Grand Ole Opry House."
-  },
-  {
    "title": "A Holiday to Remember — Belmont Mansion",
    "date_text": "Dec 16 · 7:30 PM",
    "start": "2026-12-16T19:30",
@@ -434,30 +418,6 @@
    "details": "Handel's Messiah performed by the Nashville Symphony & Chorus — three performances at Schermerhorn."
   },
   {
-   "title": "The Polar Express (2004)",
-   "date_text": "Fri, Dec 18",
-   "start": "2026-12-18T10:00",
-   "end": "2026-12-18T12:00",
-   "location": "The Franklin Theatre · 419 Main St · Franklin, TN",
-   "details": "The Polar Express rolls onto the Franklin Theatre big screen — showing Fri Dec 18 at 10am."
-  },
-  {
-   "title": "North Pole at Nolensville",
-   "date_text": "Dec 18 · 2:00 PM",
-   "start": "2026-12-18T14:00",
-   "end": "2026-12-18T18:00",
-   "location": "Nolensville Recreation Complex · 7250 Nolensville Rd · Nolensville, TN",
-   "details": "The Nolensville Recreation Complex turns into the North Pole for an afternoon: Santa photos (bring your own camera), craft stations, coffee and food vendors. Free, no registration needed."
-  },
-  {
-   "title": "Vienna Light Orchestra: Christmas Tour 2026 — Fisher Center",
-   "date_text": "Dec 18 · 3:00 PM",
-   "start": "2026-12-18T15:00",
-   "end": "2026-12-18T21:00",
-   "location": "Fisher Center · 2020 Belmont Blvd · Nashville, TN",
-   "details": "The Vienna Light Orchestra's Christmas Tour 2026 lands at the Fisher Center for two shows — a candlelit orchestral evening of holiday favorites. Tickets $53–$155 including fees."
-  },
-  {
    "title": "A Christmas Carol — One-Man Performance at The Hermitage",
    "date_text": "Dec 18 – 19",
    "start": "2026-12-18T17:00",
@@ -471,15 +431,7 @@
    "start": "2026-12-18T18:30",
    "end": "2026-12-18T19:30",
    "location": "National Museum of African American Music · 510 Broadway · Nashville, TN",
-   "details": "Fever's Candlelight series runs three nights: Christmas Classics at the National Museum of African American Music (Dec 18), then Christmas Carols on Strings and Christmas Classics at the Conrad Nashville (Dec 19–20) — string quartets under…"
-  },
-  {
-   "title": "Live Nativity: An Immersive Experience — Spring Hill",
-   "date_text": "Dec 18 · 6:30 PM",
-   "start": "2026-12-18T18:30",
-   "end": "2026-12-18T20:30",
-   "location": "3035 Reserve Blvd · Spring Hill, TN",
-   "details": "A drive-in live nativity in Spring Hill — live actors and animals, story and song at 7 PM, s'mores and fire pits, and Awaken Coffee. Lot opens 6 PM."
+   "details": "Fever's Candlelight series runs two more nights: Christmas Carols on Strings and Christmas Classics at the Conrad Nashville (Dec 19–20) — string quartets under candlelight."
   },
   {
    "title": "Emmanuel: A Brentwood Christmas Concert",
@@ -496,14 +448,6 @@
    "end": "2026-12-18T20:30",
    "location": "522 Castle Heights Ave · Lebanon, TN",
    "details": "A live drive-thru nativity in Lebanon — ten scenes telling the Christmas story, experienced from the warmth of your car."
-  },
-  {
-   "title": "Tennessee Christmas",
-   "date_text": "Dec 18 · 7:00 PM",
-   "start": "2026-12-18T19:00",
-   "end": "2026-12-18T22:00",
-   "location": "Mockingbird Theater, The Factory at Franklin · 230 Franklin Rd · Franklin, TN",
-   "details": "Tennessee Christmas at the Mockingbird Theater in The Factory at Franklin — part of Ablaze Entertainment's Christmas with Ablaze and Friends series, a night of Christmas music from a cast of Nashville singers."
   },
   {
    "title": "Christmas with the King: A Holiday Tribute to Elvis",
