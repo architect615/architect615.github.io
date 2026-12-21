@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-20T14:47:30+00:00",
+ "generated_at": "2026-12-21T00:41:23+00:00",
  "events": [
   {
    "title": "A Country Christmas + ICE! “Home Alone”",
@@ -586,6 +586,14 @@
    "details": "A Christmas Eve candlelight service at Open Bible Assembly in McEwen."
   },
   {
+   "title": "Christmas Eve at St. Mark's UMC — Murfreesboro",
+   "date_text": "Dec 24 · 4:00 PM",
+   "start": "2026-12-24T16:00",
+   "end": "2026-12-24T20:00",
+   "location": "St. Mark's United Methodist Church · 1267 N Rutherford Blvd · Murfreesboro, TN",
+   "details": "Two Christmas Eve services at St. Mark's: a 4 PM children-and-youth-led service (childcare provided) and a 7 PM traditional service with choir — both with communion and candlelight."
+  },
+  {
    "title": "Christmas Eve Service — Old Hickory Church of the Nazarene",
    "date_text": "Dec 24 · 4:30 PM",
    "start": "2026-12-24T16:30",
@@ -626,6 +634,14 @@
    "details": "Christmas Eve candlelight and communion at Springfield First UMC on South Oak St."
   },
   {
+   "title": "Christmas Eve Lessons & Carols — Christ Presbyterian, Franklin",
+   "date_text": "Dec 24 · 5:00 PM",
+   "start": "2026-12-24T17:00",
+   "end": "2026-12-24T18:00",
+   "location": "Christ Presbyterian Church · 325 Seaboard Ln Ste 100 · Franklin, TN",
+   "details": "A Lessons and Carols Christmas Eve service at Christ Presbyterian's Franklin campus."
+  },
+  {
    "title": "Christmas Eve Service — Christ Church Nashville",
    "date_text": "Dec 24 · 5:00 PM",
    "start": "2026-12-24T17:00",
@@ -640,6 +656,14 @@
    "end": "2026-12-24T18:00",
    "location": "Nolensville First United Methodist Church · 7316 Nolensville Rd · Nashville, TN",
    "details": "Three Christmas Eve services at Nolensville First UMC: a 5 PM family service, a 7:30 PM contemporary service, and an 11 PM classic service."
+  },
+  {
+   "title": "Christmas Eve at St. Patrick's Anglican Church — Murfreesboro",
+   "date_text": "Dec 24 · 5:00 PM",
+   "start": "2026-12-24T17:00",
+   "end": "2026-12-24T23:59",
+   "location": "St. Patrick's Anglican Church · 7103 Baker Rd · Murfreesboro, TN",
+   "details": "Christmas Eve services at St. Patrick's Anglican in Murfreesboro, at 5 PM and again at 11 PM."
   },
   {
    "title": "Christmas Eve at St. George's",
