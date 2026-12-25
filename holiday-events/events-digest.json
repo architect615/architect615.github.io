@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-24T14:46:35+00:00",
+ "generated_at": "2026-12-25T14:45:07+00:00",
  "events": [
   {
    "title": "A Country Christmas + ICE! “Home Alone”",
@@ -10,22 +10,6 @@
    "details": "Gaylord Opryland's 43rd annual celebration: 5 million+ lights, ice tubing and skating, plus ICE! — the McCallister house and movie scenes carved from 2 million pounds of ice at 9°F, parkas provided."
   },
   {
-   "title": "Opry Mills Santa Photo Experience",
-   "date_text": "Nov 6 – Dec 24",
-   "start": "2026-11-06",
-   "end": "2026-12-25",
-   "location": "Opry Mills · 433 Opry Mills Dr · Nashville, TN",
-   "details": "The mall's own Santa set at Opry Mills — separate from the free Bass Pro Santa in the same complex — with photo packages and reservations."
-  },
-  {
-   "title": "Santa Photos at CoolSprings Galleria",
-   "date_text": "Nov 7 – Dec 24",
-   "start": "2026-11-07",
-   "end": "2026-12-25",
-   "location": "CoolSprings Galleria · 1800 Galleria Blvd · Franklin, TN",
-   "details": "Santa is at CoolSprings Galleria for photos all season, from Nov 7 through Christmas Eve."
-  },
-  {
    "title": "The Dancing Lights of Christmas",
    "date_text": "Nov 7 – Jan 3",
    "start": "2026-11-07",
@@ -34,20 +18,12 @@
    "details": "Tennessee's largest drive-thru light show — 2.5 million lights dancing to music on your car radio, plus Santa's Village and a petting zoo at the end of the route."
   },
   {
-   "title": "Bass Pro Shops Santa's Wonderland — Free Santa Photos",
-   "date_text": "Nov 8 – Dec 24",
-   "start": "2026-11-08",
-   "end": "2026-12-25",
-   "location": "Bass Pro Shops · 323 Opry Mills Dr · Nashville, TN",
-   "details": "Santa's Wonderland at Bass Pro Shops: a free 4×6 photo with Santa all season, Nov 8 through Christmas Eve. Reservations open up to 7 days ahead; walk-ins welcome."
-  },
-  {
    "title": "Glow Wild at Nashville Zoo",
    "date_text": "Nov 13 – Jan 3",
    "start": "2026-11-13",
    "end": "2027-01-04",
    "location": "Nashville Zoo · 3777 Nolensville Pike · Nashville, TN",
-   "details": "The zoo's brand-new light show replacing Zoolumination this year: glowing wildlife displays, an 85-foot synchronized Christmas tree, Santa nightly Nov 27–Dec 24, and select animal habitats open until 8:30pm. New this year: the Smashville I…"
+   "details": "The zoo's brand-new light show replacing Zoolumination this year: glowing wildlife displays, an 85-foot synchronized Christmas tree, Select animal habitats open until 8:30pm. New this year: the Smashville Ice Rink (45-minute sessions, $12…"
   },
   {
    "title": "Christmas by Lamplight — Andrew Jackson's Hermitage",
@@ -167,7 +143,7 @@
    "start": "2026-12-04T21:00",
    "end": "2026-12-04T23:00",
    "location": "The Franklin Theatre · 419 Main St · Franklin, TN",
-   "details": "Kevin McCallister defends the house on the Franklin Theatre big screen — two more showings: Thu Dec 24 at 10am and Sun Dec 27 at 5pm."
+   "details": "Kevin McCallister defends the house on the Franklin Theatre big screen — one more showing: Sun Dec 27 at 5pm."
   },
   {
    "title": "It's a Wonderful Life (1946)",
@@ -175,199 +151,7 @@
    "start": "2026-12-09T19:00",
    "end": "2026-12-09T21:30",
    "location": "The Franklin Theatre · 419 Main St · Franklin, TN",
-   "details": "The timeless holiday classic It's a Wonderful Life on the Franklin Theatre big screen — also showing Thu Dec 24 at 1:30pm and Sun Dec 27 at 8:30pm."
-  },
-  {
-   "title": "Christmas Eve Candlelight Services — Brentwood Baptist",
-   "date_text": "Dec 24 · 11:00 AM",
-   "start": "2026-12-24T11:00",
-   "end": "2026-12-24T12:00",
-   "location": "Brentwood Baptist Church · 7777 Concord Rd · Brentwood, TN",
-   "details": "Four family-worship candlelight services in the Worship Center on Christmas Eve — 11am, 1, 3 and 5pm. Kids worship alongside their parents; the 3pm service also streams live online."
-  },
-  {
-   "title": "Christmas Eve at LifePoint — 4 Campuses",
-   "date_text": "Dec 24 · 1:30 PM",
-   "start": "2026-12-24T13:30",
-   "end": "2026-12-24T17:30",
-   "location": "LifePoint Church · 4095 Clovercroft Rd · Franklin, TN",
-   "details": "Candlelight Christmas Eve services with carols and communion across LifePoint's campuses: Franklin 3 & 4:30pm (4095 Clovercroft Rd); Smyrna 1:30 & 3pm (506 Legacy Dr); Stewarts Creek 1:30, 3 & 4:30pm (5100 Almaville Rd, Smyrna); Riverdale…"
-  },
-  {
-   "title": "Christmas Eve Candlelight — First Baptist Hendersonville",
-   "date_text": "Dec 24 · 2:00 PM",
-   "start": "2026-12-24T14:00",
-   "end": "2026-12-24T19:30",
-   "location": "First Baptist Church Hendersonville · 106 Bluegrass Commons Blvd · Hendersonville, TN",
-   "details": "Four candlelight Christmas Eve services at First Baptist Hendersonville — 2, 3:30, 5 and 6:30pm. Free."
-  },
-  {
-   "title": "Christmas Eve at Southall Church",
-   "date_text": "Thu, Dec 24",
-   "start": "2026-12-24T14:00",
-   "end": "2026-12-24T15:00",
-   "location": "Southall Church · 3279 Southall Rd · Franklin, TN",
-   "details": "Two 60-minute candlelight services in Franklin — worship, a Christmas message, and the candle-passing ceremony as the lights dim. The 2pm service is also livestreamed."
-  },
-  {
-   "title": "Long Hollow Christmas Eve — Hendersonville & Gallatin",
-   "date_text": "Dec 24 · 2:00 PM",
-   "start": "2026-12-24T14:00",
-   "end": "2026-12-24T18:00",
-   "location": "Long Hollow Church · 3031 Long Hollow Pike · Hendersonville, TN",
-   "details": "Traditional family Christmas Eve services at Long Hollow: Hendersonville at 2, 3:30 & 5pm, and Gallatin (1200 Hartsville Pike) at 3:30 & 5pm. Free."
-  },
-  {
-   "title": "Christmas Eve Candlelight Services — Christ Presbyterian Church",
-   "date_text": "Dec 24 · 3:00 PM",
-   "start": "2026-12-24T15:00",
-   "end": "2026-12-24T18:00",
-   "location": "Christ Presbyterian Church · 2323 Old Hickory Blvd · Nashville, TN",
-   "details": "Candlelight Christmas Eve services at 3 & 5pm at Christ Presbyterian Church in Nashville — traditional carols and an inspiring, family-friendly celebration of the birth of Jesus. More at christpres.org/christmas."
-  },
-  {
-   "title": "Christmas Eve Family Candlelight — ClearView Baptist",
-   "date_text": "Dec 24 · 3:00 PM",
-   "start": "2026-12-24T15:00",
-   "end": "2026-12-24T17:30",
-   "location": "ClearView Baptist Church · 537 Franklin Rd · Franklin, TN",
-   "details": "ClearView's family candlelight Christmas Eve services at The Chapel on Franklin Rd — two services, at 3:00 and 4:30pm."
-  },
-  {
-   "title": "Christmas Eve Gathering — Emmaus Church, Rockvale",
-   "date_text": "Dec 24 · 3:00 PM",
-   "start": "2026-12-24T15:00",
-   "end": "2026-12-24T16:00",
-   "location": "Rockvale High School · 6545 Hwy 99 · Rockvale, TN",
-   "details": "A family Christmas Eve gathering with Emmaus Church, meeting at Rockvale High School. Free."
-  },
-  {
-   "title": "Christmas Eve Candlelight Services — Christ Covenant Church",
-   "date_text": "Thu, Dec 24",
-   "start": "2026-12-24T15:30",
-   "end": "2026-12-24T16:30",
-   "location": "Christ Covenant Church · Franklin, TN",
-   "details": "Two one-hour candlelight Christmas Eve services at Christ Covenant in Franklin, with a “Happy Birthday Jesus” kids' celebration for ages 6 weeks–5 years."
-  },
-  {
-   "title": "Candlelight Christmas Eve Service — Immanuel Anglican, Columbia",
-   "date_text": "Dec 24 · 4:00 PM",
-   "start": "2026-12-24T16:00",
-   "end": "2026-12-24T17:00",
-   "location": "Memorial Building · 308 W 7th St · Columbia, TN",
-   "details": "A candlelight Christmas Eve service with Immanuel Anglican at Columbia’s Memorial Building."
-  },
-  {
-   "title": "Christmas Eve Candlelight Service — Open Bible Assembly",
-   "date_text": "Dec 24 · 4:00 PM",
-   "start": "2026-12-24T16:00",
-   "end": "2026-12-24T17:00",
-   "location": "Open Bible Assembly · 938 Main St · McEwen, TN",
-   "details": "A Christmas Eve candlelight service at Open Bible Assembly in McEwen."
-  },
-  {
-   "title": "Christmas Eve at St. Mark's UMC — Murfreesboro",
-   "date_text": "Dec 24 · 4:00 PM",
-   "start": "2026-12-24T16:00",
-   "end": "2026-12-24T20:00",
-   "location": "St. Mark's United Methodist Church · 1267 N Rutherford Blvd · Murfreesboro, TN",
-   "details": "Two Christmas Eve services at St. Mark's: a 4 PM children-and-youth-led service (childcare provided) and a 7 PM traditional service with choir — both with communion and candlelight."
-  },
-  {
-   "title": "Christmas Eve Service — Old Hickory Church of the Nazarene",
-   "date_text": "Dec 24 · 4:30 PM",
-   "start": "2026-12-24T16:30",
-   "end": "2026-12-24T17:30",
-   "location": "Old Hickory Church of the Nazarene · 605 Jones St · Old Hickory, TN",
-   "details": "A Christmas Eve service at Old Hickory Church of the Nazarene on Jones St."
-  },
-  {
-   "title": "Candlelight Christmas Eve Service — Edgehill UMC",
-   "date_text": "Dec 24 · 5:00 PM",
-   "start": "2026-12-24T17:00",
-   "end": "2026-12-24T18:00",
-   "location": "Edgehill United Methodist Church · Nashville, TN",
-   "details": "A candlelight Christmas Eve service at Edgehill United Methodist Church in Nashville."
-  },
-  {
-   "title": "Candlelight Christmas Eve Service — Madison Christian Church",
-   "date_text": "Dec 24 · 5:00 PM",
-   "start": "2026-12-24T17:00",
-   "end": "2026-12-24T18:00",
-   "location": "Madison Christian Church · Madison, TN",
-   "details": "A candlelight Christmas Eve service at Madison Christian Church."
-  },
-  {
-   "title": "Christmas Eve Candlelight & Communion — Lebanon First United Methodist Church",
-   "date_text": "Dec 24 · 5:00 PM",
-   "start": "2026-12-24T17:00",
-   "end": "2026-12-24T18:00",
-   "location": "Lebanon First United Methodist Church · Lebanon, TN",
-   "details": "Christmas Eve candlelight and communion at Lebanon First UMC — services at 5 PM and 11 PM."
-  },
-  {
-   "title": "Christmas Eve Candlelight & Communion — Springfield First United Methodist Church",
-   "date_text": "Dec 24 · 5:00 PM",
-   "start": "2026-12-24T17:00",
-   "end": "2026-12-24T18:00",
-   "location": "Springfield First United Methodist Church · 511 S Oak St · Springfield, TN",
-   "details": "Christmas Eve candlelight and communion at Springfield First UMC on South Oak St."
-  },
-  {
-   "title": "Christmas Eve Lessons & Carols — Christ Presbyterian, Franklin",
-   "date_text": "Dec 24 · 5:00 PM",
-   "start": "2026-12-24T17:00",
-   "end": "2026-12-24T18:00",
-   "location": "Christ Presbyterian Church · 325 Seaboard Ln Ste 100 · Franklin, TN",
-   "details": "A Lessons and Carols Christmas Eve service at Christ Presbyterian's Franklin campus."
-  },
-  {
-   "title": "Christmas Eve Service — Christ Church Nashville",
-   "date_text": "Dec 24 · 5:00 PM",
-   "start": "2026-12-24T17:00",
-   "end": "2026-12-24T18:00",
-   "location": "Christ Church Nashville · 15354 Old Hickory Blvd · Nashville, TN",
-   "details": "A candlelight Christmas Eve service at Christ Church Nashville. Free."
-  },
-  {
-   "title": "Christmas Eve Services — Nolensville First United Methodist Church",
-   "date_text": "Dec 24 · 5:00 PM",
-   "start": "2026-12-24T17:00",
-   "end": "2026-12-24T18:00",
-   "location": "Nolensville First United Methodist Church · 7316 Nolensville Rd · Nashville, TN",
-   "details": "Three Christmas Eve services at Nolensville First UMC: a 5 PM family service, a 7:30 PM contemporary service, and an 11 PM classic service."
-  },
-  {
-   "title": "Christmas Eve at St. Patrick's Anglican Church — Murfreesboro",
-   "date_text": "Dec 24 · 5:00 PM",
-   "start": "2026-12-24T17:00",
-   "end": "2026-12-24T23:59",
-   "location": "St. Patrick's Anglican Church · 7103 Baker Rd · Murfreesboro, TN",
-   "details": "Christmas Eve services at St. Patrick's Anglican in Murfreesboro, at 5 PM and again at 11 PM."
-  },
-  {
-   "title": "Christmas Eve at St. George's",
-   "date_text": "Thu, Dec 24",
-   "start": "2026-12-24T17:30",
-   "end": "2026-12-24T18:30",
-   "location": "St. George's Episcopal Church · Nashville, TN",
-   "details": "Four services through the day: a 10am family service with brass quintet, choir-led services at 3pm and 5:30pm, and a 10pm service with special music from 9:30pm."
-  },
-  {
-   "title": "Christmas Eve Service — Saint Michael's Anglican, Gallatin",
-   "date_text": "Dec 24 · 6:00 PM",
-   "start": "2026-12-24T18:00",
-   "end": "2026-12-24T19:00",
-   "location": "Saint Michael's Anglican Church · 105 Shiloh Rd · Gallatin, TN",
-   "details": "A one-hour Christmas Eve service at Saint Michael's Anglican Church in Gallatin. Free."
-  },
-  {
-   "title": "Christmas Eve — Abiding Faith Lutheran Church, Smyrna",
-   "date_text": "Dec 24 · 7:00 PM",
-   "start": "2026-12-24T19:00",
-   "end": "2026-12-24T20:00",
-   "location": "Abiding Faith Lutheran Church · 10411 Old Nashville Hwy · Smyrna, TN",
-   "details": "A children’s Christmas Eve service at Abiding Faith Lutheran in Smyrna — carols, children, and candlelight."
+   "details": "The timeless holiday classic It's a Wonderful Life on the Franklin Theatre big screen — also showing Sun Dec 27 at 8:30pm."
   },
   {
    "title": "Die Hard (1988)",
