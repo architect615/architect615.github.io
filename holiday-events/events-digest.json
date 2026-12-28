@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-27T16:45:57+00:00",
+ "generated_at": "2026-12-28T16:48:20+00:00",
  "events": [
   {
    "title": "A Country Christmas + ICE! “Home Alone”",
@@ -74,22 +74,6 @@
    "details": "Belmont Mansion dressed for the season: bookable Christmas tours run Nov 27–Dec 29, with guided seasonal tours on Mondays and Fridays in December. $22 adults, $12 children/youth."
   },
   {
-   "title": "Nashville's Nutcracker",
-   "date_text": "Nov 27 – Dec 27",
-   "start": "2026-11-27",
-   "end": "2026-12-28",
-   "location": "TPAC Jackson Hall · 505 Deaderick St · Nashville, TN",
-   "details": "Nashville Ballet's Emmy Award-winning retelling — Clara's adventure set at the 1897 Tennessee Centennial Exposition, with Tchaikovsky's score played live by the Nashville Symphony. 2pm matinees and 7pm evenings."
-  },
-  {
-   "title": "Vivid Lightscapes Light Show",
-   "date_text": "Nov 27 – Dec 27",
-   "start": "2026-11-27",
-   "end": "2026-12-28",
-   "location": "Vivid Lightscapes · 1184 Ithaca St · Murfreesboro, TN",
-   "details": "A Murfreesboro family's free neighborhood light show — 40,000+ lights and singing faces synced to music on 88.5 FM, plus a 75-foot walk-through light tunnel. Donations benefit Monroe Carell Jr. Children's Hospital at Vanderbilt."
-  },
-  {
    "title": "Lute's Lights — Bellevue",
    "date_text": "Nov 28 – Dec 31",
    "start": "2026-11-28",
@@ -98,36 +82,12 @@
    "details": "Bellevue's beloved walk-through home display, now in its 8th year: 40,000 lights and 1,000 blow molds created by local teacher Alex Lute. Free — donations support Nashville Community Connections, which helps MNPS students facing housing in…"
   },
   {
-   "title": "Winter Wonderland at J. Travis Price Park",
-   "date_text": "Nov 28 – Dec 27",
-   "start": "2026-11-28",
-   "end": "2026-12-28",
-   "location": "J. Travis Price Park · 4155 Wilks Rd · Springfield, TN",
-   "details": "Springfield's free Winter Wonderland — thousands of lights and more than a dozen holiday scenes, drive-through nightly. Closed Christmas Eve and Christmas Day."
-  },
-  {
    "title": "Christmas in the Park — Sponsored Tree Trail",
    "date_text": "Dec 1 – Jan 4",
    "start": "2026-12-01",
    "end": "2027-01-05",
    "location": "Charlie Daniels Park · 1075 Charlie Daniels Pkwy · Mt. Juliet, TN",
    "details": "A free trail of community-sponsored decorated Christmas trees at Charlie Daniels Park, up all season as part of the city's Christmas on Main Street decorating program."
-  },
-  {
-   "title": "Home Alone (1990)",
-   "date_text": "Fri, Dec 4",
-   "start": "2026-12-04T21:00",
-   "end": "2026-12-04T23:00",
-   "location": "The Franklin Theatre · 419 Main St · Franklin, TN",
-   "details": "Kevin McCallister defends the house on the Franklin Theatre big screen — one more showing: Sun Dec 27 at 5pm."
-  },
-  {
-   "title": "It's a Wonderful Life (1946)",
-   "date_text": "Sun, Dec 27",
-   "start": "2026-12-09T19:00",
-   "end": "2026-12-09T21:30",
-   "location": "The Franklin Theatre · 419 Main St · Franklin, TN",
-   "details": "The timeless holiday classic It's a Wonderful Life on the Franklin Theatre big screen — also showing Sun Dec 27 at 8:30pm."
   },
   {
    "title": "Jack Daniel's New Year's Eve Live: Nashville's Big Bash",
