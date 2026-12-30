@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-28T16:48:20+00:00",
+ "generated_at": "2026-12-30T07:01:14+00:00",
  "events": [
   {
    "title": "A Country Christmas + ICE! “Home Alone”",
@@ -90,6 +90,22 @@
    "details": "A free trail of community-sponsored decorated Christmas trees at Charlie Daniels Park, up all season as part of the city's Christmas on Main Street decorating program."
   },
   {
+   "title": "Marshmallow Hikes — Owl’s Hill Nature Sanctuary",
+   "date_text": "Dec 30 · 9:30 AM – Jan 9",
+   "start": "2026-12-30T09:30",
+   "end": "2027-01-09T14:00",
+   "location": "Owl’s Hill Nature Sanctuary · 545 Beech Creek Rd S · Brentwood, TN",
+   "details": "Guided hikes at Owl’s Hill Nature Sanctuary in Brentwood, ending with marshmallows roasted over the fire — sessions at 9:30 & 11am and 1pm on Dec 30 & 31 and Jan 2 & 9. $11 online, $13 walk-up."
+  },
+  {
+   "title": "Noon Year’s Eve with Department of Curious Things — The Factory at Franklin",
+   "date_text": "Dec 31 · 10:00 AM",
+   "start": "2026-12-31T10:00",
+   "end": "2026-12-31T12:00",
+   "location": "The Factory at Franklin · 230 Franklin Rd · Franklin, TN",
+   "details": "A family-friendly New Year’s Eve countdown at noon in the Grand Hall at The Factory at Franklin, with the Department of Curious Things — all the midnight excitement at a kid-friendly hour."
+  },
+  {
    "title": "Jack Daniel's New Year's Eve Live: Nashville's Big Bash",
    "date_text": "Dec 31 · 5:30 PM – Jan 1",
    "start": "2026-12-31T17:30",
@@ -98,9 +114,25 @@
    "details": "Jack Daniel's New Year's Eve Live: Nashville's Big Bash — Little Big Town, The Red Clay Strays and HARDY headline a free night ending with the Music Note Drop and fireworks at midnight."
   },
   {
-   "title": "New Year's Eve Mule Drop — Downtown Columbia",
+   "title": "New Year’s Eve Featuring The Smoking Section Band — The Factory at Franklin",
+   "date_text": "Dec 31 · 8:00 PM – Jan 1",
+   "start": "2026-12-31T20:00",
+   "end": "2027-01-01T00:00",
+   "location": "The Factory at Franklin · 230 Franklin Rd · Franklin, TN",
+   "details": "Ring in the New Year in Liberty Hall at The Factory at Franklin with The Smoking Section Band — a high-energy horn-band party from 8pm to midnight. 21+."
+  },
+  {
+   "title": "The Skylight NYE Bash — The Factory at Franklin",
    "date_text": "Dec 31 · 9:00 PM – Jan 1",
    "start": "2026-12-31T21:00",
+   "end": "2027-01-01T00:00",
+   "location": "The Factory at Franklin · 230 Franklin Rd · Franklin, TN",
+   "details": "A free, family-friendly New Year’s Eve bash under the Skylight at The Factory at Franklin — music and a midnight countdown, no ticket needed."
+  },
+  {
+   "title": "New Year's Eve Mule Drop — Downtown Columbia",
+   "date_text": "Dec 31 · 10:00 PM – Jan 1",
+   "start": "2026-12-31T22:00",
    "end": "2027-01-01T00:00",
    "location": "Downtown Columbia Public Square · Columbia, TN",
    "details": "Columbia's New Year's Eve Mule Drop on the downtown square — a fundraiser for the nonprofit Center of Hope, hosted with Experience Maury: food trucks, live music, hourly countdowns at 10 and 11pm, and midnight fireworks, confetti and the m…"
