@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-30T16:43:58+00:00",
+ "generated_at": "2027-01-01T16:46:58+00:00",
  "events": [
   {
    "title": "A Country Christmas + ICE! “Home Alone”",
@@ -26,14 +26,6 @@
    "details": "The zoo's brand-new light show replacing Zoolumination this year: glowing wildlife displays, an 85-foot synchronized Christmas tree, Select animal habitats open until 8:30pm. New this year: the Smashville Ice Rink (45-minute sessions, $12…"
   },
   {
-   "title": "FrankTown Festival of Lights",
-   "date_text": "Nov 20 – Dec 31",
-   "start": "2026-11-20",
-   "end": "2027-01-01",
-   "location": "Williamson County Ag Expo Park · 4215 Long Ln · Franklin, TN",
-   "details": "Franklin's own 1.5-mile drive-thru with 200+ displays synced to holiday music on your radio. Benefits FrankTown Open Hearts youth programs."
-  },
-  {
    "title": "Holiday LIGHTS at Cheekwood",
    "date_text": "Nov 20 – Jan 3",
    "start": "2026-11-20",
@@ -50,30 +42,6 @@
    "details": "Downtown's holiday hub: a real ice rink, a 40-foot Christmas tree, free Santa photos and holiday movie nights."
   },
   {
-   "title": "Winter Wonderland Igloo Experience — The Harpeth Hotel",
-   "date_text": "Nov 23 – Dec 31",
-   "start": "2026-11-23",
-   "end": "2027-01-01",
-   "location": "The Harpeth Hotel · 130 2nd Ave N · Franklin, TN",
-   "details": "Private igloo dining at the Harpeth Hotel in downtown Franklin — festive cocktails, bites and s'mores, by reservation, Nov 23 through Dec 31."
-  },
-  {
-   "title": "Chad's Winter Wonderland",
-   "date_text": "Nov 26 – Dec 31",
-   "start": "2026-11-26",
-   "end": "2027-01-01",
-   "location": "Chad's Winter Wonderland · 791 Old Laguardo Rd E · Lebanon, TN",
-   "details": "A Lebanon tradition for over 40 years: a drive-thru of themed light scenes with live characters, a drive-thru nativity, Santa every night — and the famous cinnamon bread at the concession stand."
-  },
-  {
-   "title": "Lute's Lights — Bellevue",
-   "date_text": "Nov 28 – Dec 31",
-   "start": "2026-11-28",
-   "end": "2027-01-01",
-   "location": "Lute's Lights · 317 Harpeth Valley Rd · Nashville, TN",
-   "details": "Bellevue's beloved walk-through home display, now in its 8th year: 40,000 lights and 1,000 blow molds created by local teacher Alex Lute. Free — donations support Nashville Community Connections, which helps MNPS students facing housing in…"
-  },
-  {
    "title": "Christmas in the Park — Sponsored Tree Trail",
    "date_text": "Dec 1 – Jan 4",
    "start": "2026-12-01",
@@ -87,47 +55,7 @@
    "start": "2026-12-30T09:30",
    "end": "2027-01-09T14:00",
    "location": "Owl’s Hill Nature Sanctuary · 545 Beech Creek Rd S · Brentwood, TN",
-   "details": "Guided hikes at Owl’s Hill Nature Sanctuary in Brentwood, ending with marshmallows roasted over the fire — sessions at 9:30 & 11am and 1pm on Dec 30 & 31 and Jan 2 & 9. $11 online, $13 walk-up."
-  },
-  {
-   "title": "Noon Year’s Eve with Department of Curious Things — The Factory at Franklin",
-   "date_text": "Dec 31 · 10:00 AM",
-   "start": "2026-12-31T10:00",
-   "end": "2026-12-31T12:00",
-   "location": "The Factory at Franklin · 230 Franklin Rd · Franklin, TN",
-   "details": "A family-friendly New Year’s Eve countdown at noon in the Grand Hall at The Factory at Franklin, with the Department of Curious Things — all the midnight excitement at a kid-friendly hour."
-  },
-  {
-   "title": "Jack Daniel's New Year's Eve Live: Nashville's Big Bash",
-   "date_text": "Dec 31 · 5:30 PM – Jan 1",
-   "start": "2026-12-31T17:30",
-   "end": "2027-01-01T00:05",
-   "location": "Bicentennial Capitol Mall State Park · 600 James Robertson Pkwy · Nashville, TN",
-   "details": "Jack Daniel's New Year's Eve Live: Nashville's Big Bash — Little Big Town, The Red Clay Strays and HARDY headline a free night ending with the Music Note Drop and fireworks at midnight."
-  },
-  {
-   "title": "New Year’s Eve Featuring The Smoking Section Band — The Factory at Franklin",
-   "date_text": "Dec 31 · 8:00 PM – Jan 1",
-   "start": "2026-12-31T20:00",
-   "end": "2027-01-01T00:00",
-   "location": "The Factory at Franklin · 230 Franklin Rd · Franklin, TN",
-   "details": "Ring in the New Year in Liberty Hall at The Factory at Franklin with The Smoking Section Band — a high-energy horn-band party from 8pm to midnight. 21+."
-  },
-  {
-   "title": "The Skylight NYE Bash — The Factory at Franklin",
-   "date_text": "Dec 31 · 9:00 PM – Jan 1",
-   "start": "2026-12-31T21:00",
-   "end": "2027-01-01T00:00",
-   "location": "The Factory at Franklin · 230 Franklin Rd · Franklin, TN",
-   "details": "A free, family-friendly New Year’s Eve bash under the Skylight at The Factory at Franklin — music and a midnight countdown, no ticket needed."
-  },
-  {
-   "title": "New Year's Eve Mule Drop — Downtown Columbia",
-   "date_text": "Dec 31 · 10:00 PM – Jan 1",
-   "start": "2026-12-31T22:00",
-   "end": "2027-01-01T00:00",
-   "location": "Downtown Columbia Public Square · Columbia, TN",
-   "details": "Columbia's New Year's Eve Mule Drop on the downtown square — a fundraiser for the nonprofit Center of Hope, hosted with Experience Maury: food trucks, live music, hourly countdowns at 10 and 11pm, and midnight fireworks, confetti and the m…"
+   "details": "Guided hikes at Owl’s Hill Nature Sanctuary in Brentwood, ending with marshmallows roasted over the fire — sessions at 9:30 & 11am and 1pm on Jan 2 & 9. $11 online, $13 walk-up."
   }
  ]
 }
